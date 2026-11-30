@@ -34,7 +34,11 @@ main{max-width:720px;margin:0 auto;padding:10px 14px 40px}
 <div class="row" style="margin-top:6px">
 <button id="tList" class="on">列表</button><button id="tCard">卡片</button>
 <button id="fHide">遮住释义</button><button id="fUnk">只看未掌握</button><button id="fMul">多次出现</button></div>
-<div class="stat" id="stat"></div>
+<div class="stat" id="stat"></div><div class="row" id="migration" aria-label="同步与备份" style="margin-top:8px;font-size:14px">
+<a id="syncLink" href="https://fu-vocabulary-sync.cheekydough8.chatgpt.site/" style="color:var(--ac);font-weight:600">打开同步版</a>
+<button type="button" id="exportProgress">导出本机进度</button>
+<span id="exportStatus" role="status"></span>
+</div>
 </header>
 <main id="main"></main>
 <script>
@@ -6798,5 +6802,13 @@ $('q').oninput=$('g').onchange=()=>{st.i=0;st.flip=false;render()};
 $('tList').onclick=()=>{st.mode='list';render()};$('tCard').onclick=()=>{st.mode='card';st.flip=false;render()};
 $('fHide').onclick=()=>{st.hide=!st.hide;render()};
 $('fUnk').onclick=()=>{st.unk=!st.unk;st.i=0;render()};$('fMul').onclick=()=>{st.mul=!st.mul;st.i=0;render()};
+$('exportProgress').onclick=()=>{
+ const known=[...new Set(D.map(key).filter(k=>S[k]===true))];
+ const data=new Blob([JSON.stringify({format:'ky-vocab-progress-1',known})],{type:'application/json'});
+ const url=URL.createObjectURL(data),a=document.createElement('a');
+ a.href=url;a.download='词汇进度-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+ $('exportStatus').textContent='已导出 '+known.length+' 条。';
+};
 render();
 </script></body></html>

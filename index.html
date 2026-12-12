@@ -21,7 +21,7 @@ main{max-width:720px;margin:0 auto;padding:10px 14px 40px}
 .it.k{opacity:.5}.it .b{flex:1;min-width:0}
 .w{font-weight:700;font-size:18px;font-family:Georgia,serif}.ip{color:var(--mu);font-size:14px;margin-left:6px}.ps{color:var(--ac);font-size:13px;margin-left:6px}
 .z{margin-top:2px}.e{color:var(--mu);font-size:14px}.m{font-size:12px;color:var(--hl);margin-top:2px}
-.hide{filter:blur(6px);cursor:pointer}.chk{align-self:flex-start;width:34px;height:34px;padding:0}
+.meaning-toggle{cursor:pointer;touch-action:manipulation}.hide{filter:blur(6px)}.chk{align-self:flex-start;width:34px;height:34px;padding:0}
 #card{max-width:520px;margin:16px auto;background:var(--sf);border:1px solid var(--ln);border-radius:16px;min-height:260px;padding:26px 20px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px}
 #card .w{font-size:32px}#card .z{font-size:18px}
 .nav{display:flex;gap:8px;justify-content:center;margin-top:12px}.nav button{min-width:84px;padding:10px}
@@ -6791,10 +6791,11 @@ const card=$('card');card.onclick=()=>{st.flip=!st.flip;render()};
 $('pv').onclick=()=>{st.i=(st.i-1+L.length)%L.length;st.flip=false;render()};
 $('nx').onclick=()=>{st.i=(st.i+1)%L.length;st.flip=false;render()};
 $('kn').onclick=()=>{S[key(c)]=!S[key(c)];save();if(st.unk&&S[key(c)])st.flip=false;render()};return}
+const meaningAttrs=st.hide?` class="meaning-toggle hide" onclick="this.classList.toggle('hide')"`:'';
 let h='',last='';
 L.forEach((c,n)=>{if(c.g!==last){h+=`<div class="gh">${esc(c.g)}</div>`;last=c.g}
 h+=`<div class="it ${S[key(c)]?'k':''}"><div class="b"><div><span class="w">${esc(c.w)}</span><span class="ip">${esc(c.p)}</span><span class="ps">${esc(c.t)}</span></div>
-<div class="${st.hide?'hide':''}" onclick="this.classList.remove('hide')"><div class="z">${esc(c.z)}</div><div class="e">${esc(c.e)}</div></div>
+<div${meaningAttrs}><div class="z">${esc(c.z)}</div><div class="e">${esc(c.e)}</div></div>
 ${c.m?`<div class="m">多次出现：${esc(c.m)}</div>`:''}</div><button class="chk" data-n="${n}" aria-label="标记掌握">${S[key(c)]?'✓':'○'}</button></div>`});
 M.innerHTML=h;
 M.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const c=L[+b.dataset.n];S[key(c)]=!S[key(c)];save();render()})}

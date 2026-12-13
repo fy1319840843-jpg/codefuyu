@@ -1,47 +1,169 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f0" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#111c1a" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314634d'/%3E%3Cpath d='M16 10Q10 7 5 8v15q5-1 11 2 6-3 11-2V8q-5-1-11 2v15' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
 <title>考研英语真题词汇</title>
 <style>
-:root{--bg:#f6f4ee;--sf:#fff;--tx:#1d2733;--mu:#6b7684;--ln:#dcd8cc;--ac:#1f5c4d;--ac2:#e8f0ec;--hl:#b4462f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#14191d;--sf:#1d252b;--tx:#e6e9ec;--mu:#8e99a5;--ln:#2e3841;--ac:#6fc2a8;--ac2:#1f2f2a;--hl:#e58a72;color-scheme:dark}}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
-header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 14px 8px;border-bottom:1px solid var(--ln);z-index:5}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
-h1{font-size:18px;margin:0 0 8px;font-family:Georgia,"Songti SC",serif}
-.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-input,select,button{font:inherit;font-size:14px;color:var(--tx);background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 10px}
-input{flex:1;min-width:120px}button{cursor:pointer}button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
-.stat{font-size:13px;color:var(--mu);margin-top:6px}
-main{max-width:720px;margin:0 auto;padding:10px 14px 40px}
-.gh{margin:18px 0 6px;font-size:13px;color:var(--mu);font-weight:600}
-.it{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px}
-.it.k{opacity:.5}.it .b{flex:1;min-width:0}
-.w{font-weight:700;font-size:18px;font-family:Georgia,serif}.ip{color:var(--mu);font-size:14px;margin-left:6px}.ps{color:var(--ac);font-size:13px;margin-left:6px}
-.z{margin-top:2px}.e{color:var(--mu);font-size:14px}.m{font-size:12px;color:var(--hl);margin-top:2px}
-.meaning-toggle{cursor:pointer;touch-action:manipulation}.hide{filter:blur(6px)}.chk{align-self:flex-start;width:34px;height:34px;padding:0}
-#card{max-width:520px;margin:16px auto;background:var(--sf);border:1px solid var(--ln);border-radius:16px;min-height:260px;padding:26px 20px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px}
-#card .w{font-size:32px}#card .z{font-size:18px}
-.nav{display:flex;gap:8px;justify-content:center;margin-top:12px}.nav button{min-width:84px;padding:10px}
-.hint{text-align:center;color:var(--mu);font-size:13px;margin-top:8px}
+:root{--bg:#f6f6f0;--sf:#fff;--tx:#1b3030;--mu:#586c70;--ln:#d9dfd9;--ac:#14634d;--press:#0c4d3b;--ac2:#e6f3ec;--hover:#f0f4ef;--active:#3b866a;--pin:#ae6017;--warm:#fcf4df;--hl:#975020;--shadow:0 1px 2px #14372008;--serif:Georgia,"Iowan Old Style",serif;--safe:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root{--bg:#111c1a;--sf:#192927;--tx:#eef6f2;--mu:#a6bbb6;--ln:#344842;--ac:#8bdbba;--press:#a5eace;--ac2:#254439;--active:#72c8a0;--pin:#ffc98c;--warm:#413521;--hl:#edb273;--hover:#253b33;--shadow:none;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-anchor:none}html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+.wrap{width:min(100%,810px);margin-inline:auto;padding-inline:clamp(12px,3vw,22px)}
+.row,button,h1,.cueTop,.cueButtons,.tools,.entry-line,.front,.meta,.nav,.extras{display:flex;align-items:center}
+.row,.nav,.extras{gap:8px}button,select,input{font:inherit;color:inherit;border:1px solid transparent;border-radius:10px;min-height:36px;margin:0;background:transparent}
+button,select,summary,a,.meaning-toggle,#card,.it .w{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{justify-content:center;white-space:nowrap;gap:5px;font-size:.9rem;font-weight:500;padding:3px 10px}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--active);outline-offset:1px}
+[hidden]{display:none!important}svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none;pointer-events:none}.sprite{width:0;height:0;position:absolute;overflow:hidden}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding-top:var(--safe);box-shadow:0 1px 0 var(--ln)}
+.mast{padding:14px 0 10px}.mast h1{margin:0 auto 0 0;font-size:1.22rem;font-weight:700;gap:9px;letter-spacing:.02em}
+h1 span{display:grid;place-items:center;border-radius:10px;background:var(--ac);color:var(--sf);width:32px;height:32px}
+h1 svg{width:22px;height:22px;stroke-width:1.6}
+#stat,.small,.hint,.m,.gh,.readbar,.ip,.e,.ps,.cueTop,#stats{font-size:.9rem;color:var(--mu)}
+#stat,#positionCount{font-variant-numeric:tabular-nums}#settings{padding:2px 5px;min-height:30px;gap:2px;color:var(--ac)}
+#settings svg{width:15px}
+.search label{position:relative}.search label:first-child{flex:1;min-width:0}
+.search input,.search select{display:block;width:100%;height:41px;border-color:var(--ln);background:var(--sf);box-shadow:var(--shadow)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--mu)}
+.search input{padding:6px 10px 6px 40px;min-width:0}input::placeholder{color:var(--mu);opacity:.9}
+.search select{appearance:none;padding:4px 34px 4px 14px;width:178px}
+.search label:last-child svg{left:auto;right:10px}
+.controls{justify-content:space-between;margin:11px 0 4px}.seg{border-radius:10px;background:var(--sf);border:1px solid var(--ln);padding:2px;gap:1px}
+.seg button{padding-inline:15px;min-height:32px;border-radius:8px;color:var(--mu)}
+button.on,.nav #kn:not(.known),.primary{background:var(--ac);color:var(--sf)}
+.filters button,.nav button,dialog button:not(.icon),.empty button{border-color:var(--ln);background:var(--sf)}
+.filters button{color:var(--mu);padding-inline:14px}
+.filters button.on,.nav button.known{border-color:var(--active);background:var(--ac2);color:var(--ac)}
+.readbar{justify-content:space-between;gap:4px;min-height:40px}
+#where,#jumpPin{color:var(--ac);padding:0 2px;border:0;min-width:0;font-size:.875rem}
+#where{gap:7px}#positionWord{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 1rem var(--serif)}
+#positionCount{color:var(--mu);font-size:.84rem;margin-left:3px}
+#jumpPin{flex:none}#jumpPin.marked,.bookmark[aria-pressed=true]{color:var(--pin)}.marked svg,.bookmark[aria-pressed=true] svg{fill:currentColor}
+.track{height:3px;background:var(--ln);margin-bottom:-1px}#fill{background:var(--active);height:100%;border-radius:2px}
+main{padding-block:12px calc(34px + env(safe-area-inset-bottom,0px))}
+.gh{display:flex;align-items:center;gap:10px;margin:22px 1px 10px;color:var(--ac);font-weight:650;letter-spacing:.03em;font-size:.95rem}
+.gh:first-child{margin-top:2px}.gh span{font-size:.83rem;color:var(--mu);font-weight:400}.gh:after{content:"";height:1px;flex:1;background:var(--ln)}
+.it,.study{position:relative;background:var(--sf);box-shadow:var(--shadow);border:1px solid var(--ln);border-radius:15px;overflow-wrap:anywhere}
+.it{padding:11px 17px 13px;margin-bottom:10px}
+.it.here{border-color:var(--active);box-shadow:inset 4px 0 var(--active)}
+.front{min-width:0;flex:1;flex-wrap:wrap;column-gap:10px}.entry-line{justify-content:space-between;gap:4px;align-items:flex-start}
+.title-word{display:flex;gap:3px;align-items:center;min-height:36px;min-width:0;max-width:100%}
+.w{font:700 1.38rem/1.3 var(--serif);min-width:0;overflow-wrap:anywhere}
+.meta{gap:8px;flex-wrap:wrap}.ip{font-size:.94rem}.ps{color:var(--ac);font-size:.85rem}
+.z{margin-top:4px;font-size:1.025rem;line-height:1.6}.e{font-size:.94rem;margin-top:2px}.m{color:var(--hl);margin-top:5px;font-size:.82rem}
+.meaning-toggle{user-select:none;border-radius:5px}.hide{filter:blur(6px)}.testing .meaning,.testing .answer{display:none}
+.k:not(.here) .front,.k:not(.here) .meaning{opacity:.66}
+.icon{width:36px;height:36px;border-radius:50%;padding:0;flex:none;color:var(--mu)}.icon svg{width:20px;height:20px}
+.speak{color:var(--ac);width:32px}.speak svg{width:18px}.tools{gap:4px}
+.aid{background:var(--ac2);color:var(--ac);border-radius:20px;padding-inline:11px;min-height:33px;font-weight:600}
+.aid[aria-expanded=true]{background:var(--ac);color:var(--sf)}
+.chk{font-size:0}.chk:after{content:"";display:grid;place-items:center;line-height:1;width:20px;height:20px;border:1.6px solid var(--mu);border-radius:50%}
+.chk[aria-pressed=true]:after{content:"✓";background:var(--ac);border-color:var(--ac);color:var(--sf);font-size:.95rem;font-weight:bold}
+.tipbox{margin-top:12px;padding:10px 14px 13px;border-radius:11px;background:var(--ac2);text-align:left;cursor:default}
+.cueTop{justify-content:space-between;gap:6px;flex-wrap:wrap;color:var(--ac);font-weight:650}.cueTop span{display:flex;align-items:center;gap:5px}
+.cueButtons{gap:5px}.cueButtons button{background:var(--sf);color:var(--ac);min-height:32px;padding:3px 10px;font-size:.875rem}
+.tipbox p{margin:7px 0 0;line-height:1.8}.tipbox mark{font-weight:650;background:var(--warm);color:var(--pin);padding:1px 3px;border-radius:4px}
+.gap{display:inline-block;min-width:58px;text-align:center;border-bottom:2px solid var(--active);color:var(--ac);font-size:.875rem;cursor:pointer}
+.tipbox small{display:block;font-size:.84rem;color:var(--mu);margin-top:6px}
+.study{max-width:570px;margin:15px auto;padding:16px 18px}.hint{text-align:center}.study .hint{margin:0}
+#card{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px;min-height:230px;padding:24px 0}
+#card .w{font-size:clamp(1.75rem,5vw,2.4rem)}#card .z{font-size:1.13rem}#card .meta{justify-content:center}
+.extras,.nav{justify-content:center}.extras{padding:5px 0 0;border-top:1px solid var(--ln)}.extras .aid{min-height:36px}
+.nav{margin:14px auto 0;max-width:570px}.nav button{flex:1;min-height:46px;font-size:1rem}
+.empty{text-align:center;padding:2rem 0}.empty button{margin:10px auto}
+dialog{background:var(--sf);color:var(--tx);border:1px solid var(--ln);box-shadow:0 20px 60px #10292329;border-radius:18px;width:min(94vw,450px);padding:19px;max-height:86dvh}
+dialog::backdrop{background:#0f24265e}dialog h2{margin:0 auto 0 0;font-size:1.18rem}dialog .row{flex-wrap:wrap}
+dialog p{margin:10px 0;line-height:1.65}dialog button{color:var(--ac)}dialog button.spot{margin:8px 0;width:100%;text-align:left;display:block;overflow:hidden;text-overflow:ellipsis;background:var(--ac2);border-color:transparent;padding:9px 12px}
+.spot b{font:700 1.05rem var(--serif);margin-left:8px}.spot small{font-size:.84rem;display:block;color:var(--mu);margin-top:2px}
+#migration,.sync-box{margin-top:14px;border-top:1px solid var(--ln);padding-top:6px;font-size:.91rem}a,summary{color:var(--ac)}
+#toast{position:fixed;max-width:90%;width:max-content;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);padding:10px 17px;border-radius:13px;box-shadow:var(--shadow);background:var(--tx);color:var(--sf);font-size:.92rem;z-index:9;pointer-events:none}
+#storageWarning{color:var(--hl);font-size:.875rem}
+@media(hover:hover){button:hover,.meaning-toggle:hover,.w:hover{color:var(--press)}button:hover{box-shadow:inset 0 0 0 1px var(--active)}button.on:hover,.aid[aria-expanded=true]:hover{color:var(--sf)}.filters button.on:hover{color:var(--ac)}}
+@media(max-width:620px){
+ .mast{padding:9px 0 8px;gap:4px}.mast h1{font-size:1.06rem;gap:6px;letter-spacing:0}h1 span{width:27px;height:27px;border-radius:8px}h1 svg{width:19px;height:19px}
+ #stat{font-size:.8rem}#settings{padding:2px 1px;font-size:.875rem}
+ .search select{font-size:.94rem;width:138px;padding-left:10px;padding-right:27px}.search input,.search select{height:38px}
+ .search label:last-child svg{right:6px}
+ .controls{gap:5px;margin:8px 0 2px}.controls button{padding-inline:6px;font-size:.875rem}.seg{padding:2px}.seg button{min-height:30px}.seg svg{display:none}
+ .filters{gap:4px}.filters button{min-height:35px;padding-inline:6px}
+ .readbar{min-height:36px}#where{gap:5px}#positionCount{font-size:.81rem}.track{height:2px}
+ .it{padding:9px 11px 12px 14px}.front{display:contents}.entry-line{flex-wrap:wrap;column-gap:0;row-gap:0;align-items:center}.entry-line .meta{order:3;width:100%;gap:0 7px}.title-word{max-width:100%;gap:1px}.entry-line .tools{margin-left:auto}
+ .w{font-size:1.21rem}.tools{gap:1px}.tools .aid{padding-inline:8px;gap:3px;font-size:.875rem}.icon{width:34px}.speak{width:30px}
+ .long .title-word{max-width:100%;width:100%}.long .meta{order:1;flex:1;min-width:0}.long .tools{order:2}.z{font-size:1rem}.e,.ip{font-size:.905rem}.gh{margin-bottom:7px}
+ .tipbox{padding:8px 10px 11px}.tipbox p{margin-top:5px}.cueButtons button{padding-inline:8px}.study{padding:14px;margin-top:6px}
+}
+@media(max-width:390px){.controls button{padding-inline:4px}.filters{gap:3px}.controls{gap:3px}.mast h1{font-size:1rem} .mast #stat{font-size:.78rem}.mast #settings{gap:0}}
+@media(max-width:356px){h1 span,#stat{display:none}.controls{flex-wrap:wrap}.seg,.filters{flex:1}.controls button{flex:1;justify-content:center}.filters button{min-height:31px}.tipbox{padding-inline:8px}}
+@media(max-height:500px){header{position:relative}}
+
+@media(max-width:620px){
+ .it .entry-line{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"word tool" "meta meta"}
+ .it .title-word{grid-area:word}.it .tools{grid-area:tool}.it .meta{grid-area:meta;width:auto}
+ .it.long .entry-line{grid-template-areas:"word word" "meta tool"}
+ .it .w{word-break:normal;overflow-wrap:normal}.it.long .w{overflow-wrap:anywhere}
+}
+@media(max-width:382px){.it.medium .entry-line{grid-template-areas:"word word" "meta tool"}}
+@media(max-width:343px){.it .entry-line{grid-template-areas:"word word" "meta tool"}}
+#card .meta{order:0}#card .hint{order:1}.testing #card .hint{visibility:hidden}
+.sync-box{padding-top:10px}.sync-box summary{color:var(--ac)}.sync-box details{width:100%}.restore-body{margin:7px 0;line-height:1.65}
+
+main :is(button,[tabindex]){scroll-margin-top:var(--head,202px)}
+#positionGroup{color:var(--mu);margin-left:7px}#positionGroup:not(:empty):after{content:' ·';margin-left:7px}@media(max-width:620px){#positionGroup{display:none}}
+@media(max-width:365px){.search input{padding-left:30px}.search svg{left:7px}.search select{width:127px;padding-left:7px;padding-right:21px}}
+
 </style></head><body>
-<header>
-<h1>考研英语真题词汇</h1>
-<div class="row"><input id="q" type="search" placeholder="搜索单词 / 释义" aria-label="搜索">
-<select id="g" aria-label="按篇章筛选"><option value="">全部篇章</option></select></div>
-<div class="row" style="margin-top:6px">
-<button id="tList" class="on">列表</button><button id="tCard">卡片</button>
-<button id="fHide">遮住释义</button><button id="fUnk">只看未掌握</button><button id="fMul">多次出现</button></div>
-<div class="stat" id="stat"></div><div class="row" id="migration" aria-label="同步与备份" style="margin-top:8px;font-size:14px">
-<a id="syncLink" href="https://fu-vocabulary-sync.cheekydough8.chatgpt.site/" style="color:var(--ac);font-weight:600">打开同步版</a>
-<button type="button" id="exportProgress">导出本机进度</button>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true"><defs>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15M6 9l2 .3M6 13l2 .3"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M9 18v-1.5c0-2-4-3.5-4-8a7 7 0 0 1 14 0c0 4.5-4 6-4 8V18zM10 22h4M10 9l2 2 2-2m-2 2v6"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5zM15 9q3 3 0 6m3-10q7 7 0 14"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5z"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="listIcon" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></symbol>
+<symbol id="cardIcon" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2.5"/><path d="M6 3h12m-7 11h2"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6m-6 0a9 9 0 1 1 1 7m8-10v5l3 2"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</defs></svg>
+<header><div class="wrap">
+<div class="mast row">
+<h1><span><svg aria-hidden="true"><use href="#book"/></svg></span>考研英语真题词汇</h1>
+<span id="stat"></span>
+<button id="settings" aria-label="进度与备份" aria-haspopup="dialog">进度<svg aria-hidden="true"><use href="#chevron"/></svg></button>
+</div>
+<div class="search row">
+<label><svg aria-hidden="true"><use href="#search"/></svg><input id="q" type="search" maxlength="100" autocomplete="off" placeholder="搜索单词或释义" aria-label="搜索单词或释义"></label>
+<label><select id="g" aria-label="按篇章筛选"><option value="">全部篇章</option></select><svg aria-hidden="true"><use href="#chevron"/></svg></label>
+</div>
+<div class="row controls">
+<div class="seg row" aria-label="学习模式"><button id="tList" class="on"><svg aria-hidden="true"><use href="#listIcon"/></svg>列表</button><button id="tCard"><svg aria-hidden="true"><use href="#cardIcon"/></svg>卡片</button></div>
+<div class="filters row"><button id="fHide">遮住释义</button><button id="fUnk">只看未掌握</button><button id="fMul">多次出现</button></div>
+</div>
+<div class="readbar row">
+<button id="where" title="定位到当前单词"><svg aria-hidden="true"><use href="#history"/></svg><span id="positionLabel">正在读</span><strong id="positionWord"></strong><span id="positionGroup"></span><span id="positionCount"></span></button>
+<button id="jumpPin"><svg aria-hidden="true"><use href="#pin"/></svg><span>设书签</span></button>
+</div>
+<div id="storageWarning" role="alert" hidden>浏览器禁止保存。关闭后可能丢失进度。</div>
+<div class="track"><div id="fill"></div></div>
+</div></header>
+<main id="main" class="wrap"></main>
+<dialog id="progress" aria-labelledby="progressTitle">
+<div class="row"><h2 id="progressTitle">学习进度</h2><button id="closeProgress" class="icon" aria-label="关闭"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+<p id="stats"></p>
+<div id="spots"></div>
+<button id="start">回到全表开头</button>
+<p class="small">滚动列表、点词或切换卡片都会自动记录位置。点单词旁的书签图标，另存一个固定位置。回到开头会保留书签和已掌握记录。</p>
+<!-- LOCAL-BAR -->
+<div id="migration">
+<p class="small">进度保存在当前浏览器。更换设备时，可在同步版导入已掌握的词。</p>
+<div class="row"><button type="button" id="exportProgress">导出本机进度</button><a id="syncLink" href="https://fu-vocabulary-sync.fy1319840843.chatgpt.site/">打开同步版</a></div>
 <span id="exportStatus" role="status"></span>
 </div>
-</header>
-<main id="main"></main>
+<!-- END-BAR -->
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
 <script>
+
 const D=[
   {
     "g": "2010 Text 1",
@@ -5687,8 +5809,6 @@ const D=[
     "m": ""
   }
 ];
-let S={};try{S=JSON.parse(localStorage.getItem('kyv')||'{}')}catch(e){}
-const save=()=>{try{localStorage.setItem('kyv',JSON.stringify(S))}catch(e){}};
 const $=id=>document.getElementById(id),key=c=>c.g+'|'+c.k;
 const st={mode:'list',hide:false,unk:false,mul:false,i:0,flip:false};
 D.splice(D.findIndex(c=>c.g.startsWith('2014')),0,...[['uniformly','/ˈjuːnɪfɔːmli/','adv.','一致地；均匀地（not uniformly 并非全都）','consistently; evenly; without exception'],['asteroid','/ˈæstərɔɪd/','n.','小行星','minor planet; space rock'],['broader ← broad','/brɔːd/','adj.','更广泛的；更全面的（take a broader look 放宽视野）','wider; more general; more comprehensive'],['adaptable','/əˈdæptəbl/','adj.','适应力强的；可调整的','flexible; versatile; adjustable'],['immediate','/ɪˈmiːdiət/','adj.','近期的；即刻的；直接的（the immediate future 近期的未来）','near; instant; direct'],['considerable','/kənˈsɪdərəbl/','adj.','相当大的；可观的（considerable assurance 相当大的把握）','substantial; significant; sizeable'],['situations ← situation','/ˌsɪtʃuˈeɪʃn/','n.','处境；形势','circumstances; conditions; position'],['descendants ← descendant','/dɪˈsendənt/','n.','后代；子孙','offspring; heirs; successors'],['pessimistic','/ˌpesɪˈmɪstɪk/','adj.','悲观的','gloomy; negative; hopeless'],['futurological','/ˌfjuːtʃərəˈlɒdʒɪkl/','adj.','未来学的（futurologist 未来学家）（题目）','relating to the study of the future'],['sustained','/səˈsteɪnd/','adj.','持续的；持久的（题目）','continuous; prolonged; lasting'],['misplaced','/ˌmɪsˈpleɪst/','adj.','不恰当的；不合时宜的（正文＋题目）','unwarranted; inappropriate; mistaken'],['optimistic','/ˌɒptɪˈmɪstɪk/','adj.','乐观的（题目）','hopeful; positive; confident'],['curb','/kɜːb/','v./n.','抑制；控制（题目）','restrain; limit; control'],['conceive','/kənˈsiːv/','v.','设想；构想（题目）','imagine; envisage; think up']].map(a=>({g:'2013 Text 3',w:a[0],p:a[1],t:a[2],z:a[3],e:a[4],m:''})));
@@ -6774,42 +6894,1162 @@ const gs=[...new Set(D.map(c=>c.g))];
 gs.forEach(g=>{const o=document.createElement('option');o.value=g;o.textContent=g;$('g').appendChild(o)});
 const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
 D.forEach(c=>{c.k=c.w;c.w=c.w.split(' ← ').map(p=>/^[A-Z][^A-Z]*$/.test(p)?p[0].toLowerCase()+p.slice(1):p).join(' ← ')});
-function list(){const q=$('q').value.trim().toLowerCase(),g=$('g').value;
-return D.filter(c=>(!g||c.g===g)&&(!q||(c.w+c.z+c.e).toLowerCase().includes(q))&&(!st.unk||!S[key(c)])&&(!st.mul||c.m))}
-function render(){const L=list();const kn=D.filter(c=>S[key(c)]).length;
-$('stat').textContent=`共 ${D.length} 词 · 已掌握 ${kn} · 当前显示 ${L.length}`;
-['tList','tCard'].forEach(i=>$(i).classList.toggle('on',(i==='tList')===(st.mode==='list')));
-$('fHide').classList.toggle('on',st.hide);$('fUnk').classList.toggle('on',st.unk);$('fMul').classList.toggle('on',st.mul);
-const M=$('main');
-if(!L.length){M.innerHTML='<p class="hint">没有符合条件的单词</p>';return}
-if(st.mode==='card'){if(st.i>=L.length)st.i=0;const c=L[st.i];
-M.innerHTML=`<div id="card" tabindex="0" role="button" aria-label="翻面"><div class="w">${esc(c.w)}</div><div><span class="ip">${esc(c.p)}</span><span class="ps">${esc(c.t)}</span></div>
-${st.flip?`<div class="z">${esc(c.z)}</div><div class="e">${esc(c.e)}</div>${c.m?`<div class="m">多次出现：${esc(c.m)}</div>`:''}`:'<div class="hint">点击查看释义</div>'}</div>
-<div class="nav"><button id="pv">上一个</button><button id="kn">${S[key(c)]?'取消掌握':'已掌握'}</button><button id="nx">下一个</button></div>
-<div class="hint">${st.i+1} / ${L.length} · ${esc(c.g)}</div>`;
-const card=$('card');card.onclick=()=>{st.flip=!st.flip;render()};
-$('pv').onclick=()=>{st.i=(st.i-1+L.length)%L.length;st.flip=false;render()};
-$('nx').onclick=()=>{st.i=(st.i+1)%L.length;st.flip=false;render()};
-$('kn').onclick=()=>{S[key(c)]=!S[key(c)];save();if(st.unk&&S[key(c)])st.flip=false;render()};return}
-const meaningAttrs=st.hide?` class="meaning-toggle hide" onclick="this.classList.toggle('hide')"`:'';
-let h='',last='';
-L.forEach((c,n)=>{if(c.g!==last){h+=`<div class="gh">${esc(c.g)}</div>`;last=c.g}
-h+=`<div class="it ${S[key(c)]?'k':''}"><div class="b"><div><span class="w">${esc(c.w)}</span><span class="ip">${esc(c.p)}</span><span class="ps">${esc(c.t)}</span></div>
-<div${meaningAttrs}><div class="z">${esc(c.z)}</div><div class="e">${esc(c.e)}</div></div>
-${c.m?`<div class="m">多次出现：${esc(c.m)}</div>`:''}</div><button class="chk" data-n="${n}" aria-label="标记掌握">${S[key(c)]?'✓':'○'}</button></div>`});
-M.innerHTML=h;
-M.querySelectorAll('.chk').forEach(b=>b.onclick=()=>{const c=L[+b.dataset.n];S[key(c)]=!S[key(c)];save();render()})}
-$('q').oninput=$('g').onchange=()=>{st.i=0;st.flip=false;render()};
-$('tList').onclick=()=>{st.mode='list';render()};$('tCard').onclick=()=>{st.mode='card';st.flip=false;render()};
-$('fHide').onclick=()=>{st.hide=!st.hide;render()};
-$('fUnk').onclick=()=>{st.unk=!st.unk;st.i=0;render()};$('fMul').onclick=()=>{st.mul=!st.mul;st.i=0;render()};
+const cues={
+  "2010 Text 1|inexorable":["故日历每天都撕掉一页。你把今天这页粘回去，明天还是来了。时间的脚步|不可阻挡|。","诀齿轮咬齿轮，秒针走不停。想让时间倒着走，谁也|拦不住|。","搭the inexorable march of time，时间像一支永远往前走的队伍，谁也|挡不住|它的脚步。"],
+  "2010 Text 1|coverage":["形记者拿着一张大报纸去 cover 一座城。纸上印的是新闻|报道|，纸铺多远就是覆盖范围。","诀镜头盖到哪，新闻就报哪。电视看|报道|，手机看信号覆盖。"],
+  "2010 Text 1|marvel":["音联想一句“妈，哇！”抬头看见满天极光，你忍不住|惊叹|。记住 marvel at 那声“哇”。","搭桥本身是 a marvel，路人看了 marvel at it。桥是奇迹，人会|赞叹|。"],
+  "2010 Text 1|ornament":["故圣诞树上少一颗星就显得光秃秃。星星是树的|装饰|，给团队增光的人也是 ornament。","诀树上挂星星，客厅添风景。人若给集体添光，也能作|装饰|。"],
+  "2010 Text 1|calling":["故上班电话在响，你没接。山村小学缺老师，你却连夜收拾行李。心里那声 call 是|使命|。","诀电话一响是来电，内心一响是|天职|。find your calling，找到想干一辈子的事。"],
+  "2010 Text 1|virtually":["辨一百把椅子只空一把。virtually full 是|几乎|坐满，还能挤进一人。","故进度条停在 99%，朋友问做完了吗？你说 Virtually。还差最后一点，|几乎|好了。"],
+  "2010 Text 1|cricket":["故夜里一只蟋蟀举着小木板，接住飞来的露珠。cricket 一词记住蟋蟀和|板球|。","诀草丛里叫，球场上跑。一只蟋蟀挥木板，cricket 还能打|板球|。"],
+  "2010 Text 1|stylist":["形style 是风格。给头发做造型的是造型师，给句子做造型的是|文体家|。","诀有人剪头发，有人剪文章。两种 stylist，都给作品添|风格|。"],
+  "2010 Text 1|honored ← honor":["诀名誉叫 honor，奖章戴胸口。be honored，|获此殊荣|记心头。","音honor 的 h 不出声。领奖人联想“奥，拿到了！”他拿到的是|荣誉|。"],
+  "2010 Text 1|suitability":["形试穿一套 suit，袖长肩宽都 suitable。你照镜子检查的就是这套衣服的|合适程度|。","故面试官递来一把椅子，发现桌子太高。桌椅要配，人岗也要看|适合度|。"],
+  "2010 Text 1|Mournful ← mournful":["音mourning 和 morning 同音。清晨收到告别信，整个早上都在哀悼，心情很|悲伤|。","形mourn 是哀悼，-ful 像把情绪装满。整首曲子里装满了|哀伤|。"],
+  "2010 Text 1|Prominent ← prominent":["形把 prominent 写在领奖台最高那一级。最先映入眼帘的人，最|突出|。","诀山中高峰最显眼，人中名家最|突出|。prominent 一词两头用。"],
+  "2010 Text 2|lifting ← lift":["故电梯门上写着 lift。按一下，电梯就把你和行李一起|举起来|。"],
+  "2010 Text 2|emerging":["形emerge 像小芽冒出土。给刚冒头的行业挂个牌子，emerging industries，|新兴|产业。"],
+  "2010 Text 2|exclusive":["辨门卫把别人 exclude 在门外，只给你一张 exclusive 通行证。你有|独享的|权利。","诀exclude 把人挡在外，exclusive 只给这家卖。新闻只此一家有，就是|独家|报道。"],
+  "2010 Text 2|hedging ← hedge":["故菜园围 hedge 篱笆挡风，投资也围一道篱笆，让两边风险相互|对冲|。","搭给雨伞摊旁边加个墨镜摊。下雨卖伞，天晴卖镜，想象两种生意互相|对冲|风险。"],
+  "2010 Text 2|stating ← state":["搭state your name，站起来把名字说清楚。state 加上观点，就是正式|陈述|。"],
+  "2010 Text 2|judges ← judge":["诀球场吹哨，法庭敲槌。场上叫裁判，庭上叫|法官|。"],
+  "2010 Text 2|allocation":["故实验室分到十台电脑。谁拿三台，谁拿七台？那张|分配|表就是 allocation。"],
+  "2010 Text 2|authorization":["故屏幕上“允许使用相机”亮起。你按下允许，就给了软件|授权|。"],
+  "2010 Text 2|complies with ← comply with":["诀规则跟在 with 后面，comply with 要|遵守|。看到 rules 连起来读。","故图纸要求误差在范围内，检验员一项项打勾。产品 complies with the standard，|符合|标准。"],
+  "2010 Text 2|goodwill":["形good 是好，will 是心意。陌生人雨中递来一把伞，这份|善意|就是 goodwill。"],
+  "2010 Text 2|esteem":["搭hold someone in high esteem，像把老师的照片高高挂起，心里装的是|敬重|。","音把 esteem 连读时的声音联想到一股 steam 蒸汽。火车进站，大家向老司机脱帽|致敬|。"],
+  "2010 Text 2|incidence":["辨一次事故记作 incident。一万人里出了几次，看的是 incidence，|发生率|。"],
+  "2010 Text 2|looming ← loom":["故雾里有个黑影，从纽扣大变成一堵墙。看不清它，却知道危险在|逼近|。","音loom 联想“雾里传来隆隆声”。声音越响，越感觉风暴在|逼近|。"],
+  "2010 Text 3|intuitively":["故还没按计算器，你就觉得小数点错了。intuitively 是先|凭直觉|，再找证据。"],
+  "2010 Text 3|compelling":["辨一本书 compelling，让你舍不得放下。一条证据 compelling，让人不得不|信服|。"],
+  "2010 Text 3|derives from ← derive from":["搭沿着河流往回找，from 后面就是源头。A derives from B，A |源自| B。"],
+  "2010 Text 3|cursory":["形想象屏幕上的 cursor 光标飞快滑过一整页。cursory glance 只|粗略|扫了一眼。","诀光标匆匆扫，细节全漏掉。a cursory look，只是|草草|瞧一瞧。"],
+  "2010 Text 3|promoting ← promote":["诀新品上市要|推广|，销量上去促增长，员工升职也能用 promote。"],
+  "2010 Text 3|fits nicely with ← fit with":["故最后一块拼图咔嗒落位。两块能拼上，两份证词也能相互|吻合|。"],
+  "2010 Text 3|celebrities ← celebrity":["形一群人围着一个人 celebrate 庆祝，闪光灯都对准中间那位|名人|。"],
+  "2010 Text 3|primarily":["形primary 放第一位，primarily 回答“最主要靠什么”，即|主要地|。"],
+  "2010 Text 3|interpersonal":["形inter 是彼此之间。两个人 person 拉根线，线上传的是|人际|关系。"],
+  "2010 Text 3|precisely":["诀卡尺一夹尺寸准，答案一对|正是|它。precisely 既讲精度也表赞同。"],
+  "2010 Text 3|cascade":["故水从一级台阶跌到下一级，推倒一排多米诺骨牌。小瀑布引起了|连锁反应|。","诀一层水，一层落，一块倒，一串倒。从瀑布记到|连锁反应|。"],
+  "2010 Text 3|propagate":["故一株薄荷扦插出十盆，一条消息转发到十群。枝条能繁殖，消息会|传播|。"],
+  "2010 Text 3|dynamics":["故合照只见谁站哪儿。把合照变成录像，就能看见团队如何互动，读出团队的|动态|。"],
+  "2010 Text 3|simulations ← simulation":["故零件还没加工，电脑里的齿轮已转了上千圈。这是在做运动|仿真|。"],
+  "2010 Text 3|manipulating ← manipulate":["故木偶背后有根线。捏线的人能|操纵|木偶，做实验的人能控制变量。"],
+  "2010 Text 3|exemplify":["形想到 example。老师说“比如这台减速器”，接下来就在|举例说明|。"],
+  "2010 Text 3|intuitive":["辨没读说明书，一摸就知道怎么开。intuitive 设计让人凭|直觉|就会用。"],
+  "2010 Text 3|serves as ← serve as":["搭没带锤子，石头也能 serve as a hammer。as 后面写它临时|充当|什么。"],
+  "2010 Text 3|validity":["故车票有日期，论证有前提。看它们还算不算数，就是检查|有效性|。"],
+  "2010 Text 3|readiness to":["搭一问谁来帮忙，他马上答 ready！readiness to help 是|乐意|帮忙。"],
+  "2010 Text 3|inclination to":["形把 incline 想成一块斜板。球爱往低处滚，人做选择也有自己的|倾向|。"],
+  "2010 Text 4|fetch":["故拍卖师出去取 fetch 一幅画，回来又带回三万元。画能 fetch a good price，|卖个好价钱|。","诀狗去 fetch 球，把球取回来。画能 fetch 钱，|卖出|好价来。"],
+  "2010 Text 4|proper":["诀螺钉配对孔，机器正常动。proper 用得|恰当|，运转才正常。"],
+  "2010 Text 4|compromised ← compromise":["故为了赶工，验收标准一让再让。人作了妥协，质量就可能|受损|。","诀谈判桌前人让步，质量线上标准松。compromise 作动词，要留心什么|受损|。"],
+  "2010 Text 4|toxic":["形toxin 是毒素。把有问题的资产画上骷髅标记，toxic assets 就像|有毒的|东西。"],
+  "2010 Text 4|bruising":["形bruise 是淤青。一场辩论把人说得心里都青一块，可见交锋多|激烈|。"],
+  "2010 Text 4|overstate":["形state 是说，over 是过头。把一条小鱼说成鲸鱼，就是|夸大|。"],
+  "2010 Text 4|combative":["形combat 是战斗。开会时每句话都想跟人打一架，态度真|好斗|。"],
+  "2010 Text 4|misinterpreted ← misinterpret":["形interpret 是理解，mis- 让方向跑偏。把玩笑当命令，就是|误解|。"],
+  "2010 Text 4|indicators ← indicator":["故汽车仪表盘上，指针 indicate 指向哪个数，就读出哪项|指标|。"],
+  "2011 Text 1|announcement":["故车站喇叭“叮咚”一响，人人抬头听。announce 是宣布，听到的那条|公告|叫 announcement。"],
+  "2011 Text 1|unpretentious":["形联想 pretend 装样子。得了大奖还穿旧布鞋来上课，一点也|不张扬|。"],
+  "2011 Text 1|substitute":["故首发下场，替补上场。咖啡能提神，却无法|替代|睡眠。记 no substitute for。","诀替补上，主力下。substitute A for B，A 来|代替| B。"],
+  "2011 Text 1|overestimate":["诀估计是 estimate，往上过了头是|高估|，往下少算是 underestimate。"],
+  "2011 Text 1|inferior":["辨两级台阶，上面 superior，下面 inferior。站在低处说 inferior to，质量|不如|它。","诀上层 superior，下层 inferior。高低都跟 to，inferior to 就是|不如|。"],
+  "2011 Text 1|accessible":["形access 是入口，-ible 表示能。图书馆加了坡道，轮椅也能|进入|。"],
+  "2011 Text 1|revitalizing ← revitalize":["形给老街重新接上电，店铺又亮了。re- 再来，vitality 活力，合起来是|恢复生机|。"],
+  "2011 Text 2|aspirations ← aspiration":["故把录取通知书画在书桌上方。每次抬头都看得见自己的|志向|。"],
+  "2011 Text 2|unconventional":["形conventional 走常规路线。前面一个 un-，他把教室搬到火车上，真|不落俗套|。"],
+  "2011 Text 2|spurred ← spur":["故还差一分就进决赛。那一分像马刺 spur 一样|激励|他早起训练。"],
+  "2011 Text 2|guarded against ← guard against":["搭guard 是门卫，against 后面站着要挡的东西。guard against errors，|防范|错误。"],
+  "2011 Text 2|cling to":["故夹衣夹在风里晃，始终夹紧不松。cling to 是|紧抓不放|，连旧观念也能抓住。"],
+  "2011 Text 2|performers ← performer":["辨舞台上看谁演得好，业绩表看谁干得好。top performers 是|表现出众的人|。"],
+  "2011 Text 3|rough":["形把 rough 画成一张边缘毛糙的草图，摸着粗糙，尺寸也只标了个|大概|。"],
+  "2011 Text 3|leverage":["形lever 是杠杆。用一根杆撬起大箱子，leverage 就是|借助|现有的力量。"],
+  "2011 Text 3|infancy":["形infant 是婴儿。新技术还躺在摇篮里，in its infancy 就是处于|起步阶段|。"],
+  "2011 Text 3|complementary":["音complement 和 compliment 同音。两块拼图能|互补|用 e，夸一句“I like it”用 i。","诀你有烤箱我有面，合在一起做甜点。complementary 两相配，刚好|互补|不浪费。"],
+  "2011 Text 3|communications":["形communicate 让两头通上话。电话、邮件、广播，都是|通信|渠道。"],
+  "2011 Text 3|stakeholders ← stakeholder":["形stake 是切身利益，holder 是持有者。店要搬家，员工、顾客、房东都是|利益相关者|。"],
+  "2011 Text 3|passionate":["故球迷顶着雨等到散场。passion 是热情，passionate about 是对某事格外|热衷|。"],
+  "2011 Text 3|deserve":["搭练了三百天，终于登台。队友说 You deserve it，掌声是你|应得|的。"],
+  "2011 Text 3|comments ← comment":["诀正文读完往下翻，comment 区里看|评论|，想说两句留一条。"],
+  "2011 Text 4|dampen":["形damp 是潮湿。把湿毛巾盖在兴头上，一盆冷水让情绪|低落|下来。"],
+  "2011 Text 4|gratification":["故写完最后一道题，在清单上用力打个勾。那一声“终于！”就是|满足感|。"],
+  "2011 Text 4|procreation":["形creation 是创造。把画面换成一家人迎接新生命，procreation 指|生育|。"],
+  "2011 Text 4|dumb":["故明明手里捏着钥匙，却打电话请人开门。What a dumb mistake，真是个|愚蠢的|错误。"],
+  "2011 Text 4|haircut":["形hair 头发，cut 剪。剪的过程是|理发|，剪完的新样子也是 a haircut。"],
+  "2011 Text 4|parenthood":["形childhood 是当孩子的时期。换成 parent，轮到你|为人父母|了。"],
+  "2011 Text 4|subconscious":["形sub- 在下面。意识像水面，水下悄悄影响选择的部分就是|潜意识|。"],
+  "2011 Text 4|dissatisfactions ← dissatisfaction":["形satisfaction 是满意，前面添个 dis-。五星好评变成一星，写满了|不满|。"],
+  "2011 Text 4|pregnant":["故日历上圈了预产期，购物车里多了一双小小的袜子。She is pregnant，她|怀孕|了。"],
+  "2011 Text 4|intensifies ← intensify":["形intense 已经强烈，再转大一格音量。-ify 让原来的程度继续|加剧|。"],
+  "2011 Text 4|rearing ← rear":["辨rear 作名词是后部。想象父母一直站在孩子身后，把孩子|抚养|成人。"],
+  "2012 Text 1|convincingly":["形convince 是说服。把空话换成三组实测数据，这段话就说得|令人信服|了。","诀光讲道理难点头，拿出证据众人服。convincingly，说得让人|信服|。"],
+  "2012 Text 1|irrelevant":["形relevant 切题，ir- 把它反转。问齿轮，答晚饭，完全|不相干|。"],
+  "2012 Text 1|glaring":["形glare 是刺眼的强光。一排零里多了个红色的 8，错误|一眼就看得出|。"],
+  "2012 Text 1|subtle":["诀subtle 藏个 b，写在词里读不出。清水只添一粒盐，味道变化很|微妙|。","故两支香水只差一滴柠檬汁。别人闻不出，调香师却知道差别很|微妙|。"],
+  "2012 Text 1|obstacle":["故百米跑道上突然横了一台旧冰箱。你得绕开它，这就是|障碍|。"],
+  "2012 Text 1|undesirable":["形desire 是想要。头顶一个 un-，变成谁都|不想要的|结果。"],
+  "2012 Text 1|adequately":["诀火候够，饭才熟。prepare adequately，准备要|充分|。"],
+  "2012 Text 2|commitment":["故在保证书上签了名，从明天起每天到场。签名是|承诺|，到场是投入。"],
+  "2012 Text 2|corporation":["辨看到公司名末尾的 Corp.，把它展开成 corporation，想起楼里办公的那家|企业|。"],
+  "2012 Text 2|pipe":["故把两个 p 看成两段竖管，地下用一横连起来，水就顺着|管道|流走了。"],
+  "2012 Text 2|reaffirming ← reaffirm":["形affirm 点一次头，re- 再点一次。会上把昨天的决定|重申|一遍。"],
+  "2012 Text 2|dishonoring ← dishonor":["辨honor a promise 是守诺。前面多了 dis-，签过字却|违背|约定。"],
+  "2012 Text 2|entering into ← enter into":["搭两人一起走进合同的框里，enter into an agreement，双方就此|订立|协议。"],
+  "2012 Text 2|patchwork":["形patch 是补丁。东一块西一块缝成被子，借来形容七拼八凑的|拼凑物|。"],
+  "2012 Text 3|idealized ← idealize":["形ideal 是理想。给回忆开美颜，只留优点，就把过去|理想化|了。"],
+  "2012 Text 3|duplication":["故同一篇论文复印两份，两个课题组又做了同一实验。duplication 是多做了一遍的|重复|。"],
+  "2012 Text 3|deceptiveness":["形deceive 会骗人。假门画得连猫都往里钻，足见它的|欺骗性|。"],
+  "2012 Text 3|credibility":["形信用卡看 credit，新闻看来源。给消息打个信用分，分数就是|可信度|。"],
+  "2012 Text 3|inspection":["故质检员用放大镜沿着焊缝看了一遍。inspect 是查，这一轮叫|检查|。"],
+  "2012 Text 3|credible":["辨credible 说消息|可信|，incredible 让你喊“难以置信”。"],
+  "2012 Text 4|thriving ← thrive":["诀survive 活下来，thrive 长得旺。小店不只开着，还开分店，生意|兴隆|。"],
+  "2012 Text 4|practices ← practice":["辨practice 天天练，练久成习惯。work practices 指工作中的|惯常做法|。"],
+  "2012 Text 4|clamp":["搭台钳两边一收，把零件|夹紧|。clamp down on 像再拧一圈，严加管制。","形把 clamp 开头的 c 看成一只 C 形夹。转紧螺钉，工件就被|夹住|了。"],
+  "2012 Text 4|rallied ← rally":["故旗子一举，散在广场四角的人聚到台前。rally supporters，把支持者|召集|起来。"],
+  "2012 Text 4|prudent":["故卡尺量两遍，图纸核三遍，最后才下料。这个师傅很|谨慎|。"],
+  "2012 Text 4|seldom":["诀always 天天来，often 常常来，seldom 门前草都长，|很少|来。"],
+  "2012 Text 4|augmented ← augment":["形AR 的 A 来自 augmented。现实上再叠一层路标，画面里的信息就|增加|了。"],
+  "2012 Text 4|barrier":["形bar 横杆拦路，barrier 就像落下的道闸。改革也会碰上这种|阻碍|。"],
+  "2013 Text 1|feverish":["形fever 是发烧。抢票的人挤得大厅直冒热气，气氛近乎|狂热|。"],
+  "2013 Text 1|indictment":["故医院门口排了一夜长队。这张无声的照片本身就是对低效率的|控诉|。"],
+  "2013 Text 1|consumers ← consumer":["形consume 是消费，后面加 -er。收银台前掏钱的那个人就是|消费者|。"],
+  "2013 Text 1|victims ← victim":["辨victor 捧奖杯，是胜利者。victim 去报损，是|受害者|。"],
+  "2013 Text 1|chemicals ← chemical":["形chemistry 是化学。把课本旁边一排带标签的瓶子圈起来，里面装的是|化学品|。"],
+  "2013 Text 1|advocates ← advocate":["搭站到台前为一个主张发声，advocate 作名词就是这项主张的|倡导者|。"],
+  "2013 Text 1|sustainability":["形sustain 是维持，ability 是能力。明年还能这样做吗？问的就是|可持续性|。"],
+  "2013 Text 1|accusation":["形accuse 是指责。把“是他干的”写到纸上，就成了一项|指控|。"],
+  "2013 Text 2|companies ← company":["辨keep me company 是陪我。一起陪你创业的一群人，办了一家|公司|。"],
+  "2013 Text 2|horrified":["形horror 是恐怖。恐怖片灯一亮，观众个个满脸|惊恐|。"],
+  "2013 Text 2|stick":["搭贴纸 stick 粘上就不换。stick with 默认设置，就是|沿用|原来那套。","诀stick to 心里定，stick with 接着用。胶水一粘不放松，|坚持|到底不变动。"],
+  "2013 Text 3|uniformly":["形一排人穿同样的 uniform 校服，步子还迈得整齐|一致|。"],
+  "2013 Text 3|asteroid":["故想象星星住一栋楼，行星住大房，小石头住阁楼。asteroid 是绕太阳跑的|小行星|。"],
+  "2013 Text 3|broader ← broad":["诀肩膀 broad，视野宽。镜头往后拉一拉，broader 看得|更全面|。"],
+  "2013 Text 3|adaptable":["形adapt 是适应，-able 表示能。能上山也能下水，|适应力强|得很。"],
+  "2013 Text 3|immediate":["搭immediate future 像翻开日历的下一页，说的是|近期|，等不了十年。"],
+  "2013 Text 3|considerable":["辨considerate 会体贴人，considerable 会占地方。一个说周到，一个说数量|相当大|。"],
+  "2013 Text 3|situations ← situation":["故导航里“你在这里”的红点，换成人生地图，就标出了你眼下的|处境|。"],
+  "2013 Text 3|descendants ← descendant":["形descend 沿着家谱往下走。顺着树枝往下数，都是祖先的|后代|。"],
+  "2013 Text 3|pessimistic":["音还没进考场就嘟囔“怕是没戏”。把这句近音联想留给|悲观的| pessimistic。","辨乐观的人想到还有半杯水，pessimistic 的人却担心水马上喝完。镜头专拍坏结果，就是|悲观|。"],
+  "2013 Text 3|futurological":["形future 是未来。把未来当一门学问，futurological 就是|未来学的|。"],
+  "2013 Text 3|sustained":["故钢琴的延音踏板一直踩着，手都离键了，声音还在|持续|。"],
+  "2013 Text 3|misplaced":["形mis- 错，place 放。在婚礼上讲冷笑话，笑话放错了地方，很|不合时宜|。"],
+  "2013 Text 3|optimistic":["辨杯里还剩半杯水。pessimistic 叹“只剩一半”，optimistic 笑“还有一半”，很|乐观|。"],
+  "2013 Text 3|curb":["音curb 和英式拼法 kerb 同音。路缘石挡住车轮，想起踩下刹车，|抑制|过快的增长。"],
+  "2013 Text 3|conceive":["故机器还没画出来，脑子里先转起来了。conceive 把新点子先|构想|出来。"],
+  "2013 Text 4|noncontroversial":["形controversial 一说就吵。前面加 non-，所有人都点头，|毫无争议|。"],
+  "2013 Text 4|parallel":["形盯住 parallel 中间的 ll，像两根铁轨。一路向前，始终|平行|。"],
+  "2013 Text 4|liberals ← liberal":["形从 liberty 自由联想到 liberal。讨论政治立场时，liberals 指|自由派人士|。"],
+  "2013 Text 4|flew ← fly":["搭fly 飞，flew 已飞。flew too close 像飞蛾扑灯，飞得|太靠近|了。"],
+  "2013 Text 4|occupied ← occupy":["故座位牌写着 occupied，椅背上还挂着书包。这个位置已被人|占了|。"],
+  "2013 Text 4|envisioned ← envision":["形vision 是眼前的景象。闭眼看见十年后的城市，就是在|设想|未来。"],
+  "2013 Text 4|enforcement":["形force 是力量。给纸面上的规定加上落实的力量，law enforcement 就是|执法|。"],
+  "2013 Text 4|explicitly":["辨explicitly 把话|明说|，implicitly 把话藏在字里行间，等你去猜。"],
+  "2013 Text 4|objecting ← object":["搭会上有人举手喊 I object！重音落在后半截，object to 是|反对|。"],
+  "2013 Text 4|immigration":["诀记住开头的 i，想到 in 进来。immigration 看|移入|，emigration 看移出。"],
+  "2013 Text 4|wishes ← wish":["故吹蜡烛前闭眼三秒，脑子里悄悄许下的那些事就是|愿望|。"],
+  "2013 Text 4|disturbed ← disturb":["搭酒店挂着 Do not disturb。门铃一响好梦断，请勿|打扰|。"],
+  "2013 Text 4|overstepped ← overstep":["形over 跨过，step 一步。脚迈过界线，手就可能|超越|权限。"],
+  "2013 Text 4|deprived ← deprive":["诀deprive 谁 of 什么，谁就少了什么。拿走发言权，就是|剥夺|。","故闹钟凌晨三点响，把你从梦里拽出来。It deprived me of sleep，它|夺走了|我的睡眠。"],
+  "2013 Text 4|contradicted ← contradict":["形contra- 相反。甲说门开，乙说门关，两句话相互|矛盾|。"],
+  "2013 Text 4|intervention":["形inter- 在中间。两人争执，第三人走到中间来|干预|。"],
+  "2013 Text 4|stood ← stand":["搭stand in favor of，把脚站到赞成的一边。问你站哪边，就是问你|支持|谁。"],
+  "2013 Text 4|violated ← violate":["故图书馆墙上写着“请安静”，有人却开外放。violate a rule，|违反|规定。"],
+  "2013 Text 4|outweighs ← outweigh":["形weigh 放上秤。好处那盘把坏处那盘压了下去，好处就|更重要|。"],
+  "2014 Text 1|eligible":["搭报名系统全部亮绿灯。be eligible for a grant，说明你|有资格|申请补助。"],
+  "2014 Text 1|subsidises ← subsidise":["形subsidy 是补助金。车票十元，自己付六元，余下四元有人|补贴|。"],
+  "2014 Text 1|deserving":["形deserve 值得。评助学金时，名单顶上写着 the most deserving，最|值得帮助的|人。"],
+  "2014 Text 1|prospect":["故站在山顶往前看，远处一片灯火。眼前能望见的未来就是|前景|。"],
+  "2014 Text 1|prompted ← prompt":["故闹钟弹出一条 prompt 提示，你马上起身。提示作动词就能|促使|人行动。"],
+  "2014 Text 1|enraged ← enrage":["形rage 是怒火。enrage 像往火上添油，一下把人|激怒|。"],
+  "2014 Text 1|laziness":["形lazy 懒，换 y 为 i 加 -ness。躺着连闹钟都懒得关，这就叫|懒惰|。"],
+  "2014 Text 2|grounds":["故论点也有脚。脚下有 ground 才站得稳，投诉有 grounds 才有|根据|。","诀脚踩 ground 才站稳，话有 grounds 才可信。grounds for complaint，投诉得有|理由|。"],
+  "2014 Text 2|pile into":["形pile 是一堆。车门一开，一堆人一起往里|挤|，就是 pile into。"],
+  "2014 Text 2|preparation":["故准考证、水笔、橡皮排一排。提前一晚收拾好书包，做足考前|准备|。"],
+  "2014 Text 2|leaves ← leave":["搭人 leave 离开，账单留下。leave him with debt，就是让他|背上|债务。"],
+  "2014 Text 2|restrictive":["形restrict 是限制。门口贴满“不许”，一条条都是|限制性的|规定。"],
+  "2014 Text 2|innovation":["故别人把行李箱做得更轻，他却装上轮子让人拉着走。换一种做法就是|创新|。"],
+  "2014 Text 2|hindrance":["形hinder 是挡住。自行车链条里卡了根树枝，这根树枝就是|障碍|。"],
+  "2014 Text 2|flawed":["形flaw 是瑕疵。齿面有一条细裂纹，整件就是|有缺陷的|产品。"],
+  "2014 Text 2|causes ← cause":["诀问 why 找 cause，问后来找 effect。先查|原因|，再看结果。"],
+  "2014 Text 3|perpetuate":["故谣言像接力棒，每人多转发一次，错误说法就多活一天。perpetuate 让它|延续|。"],
+  "2014 Text 3|scattered":["故一把豆子落在地上，东一颗西一颗。目标也能像豆子一样|分散|。"],
+  "2014 Text 3|culture":["搭实验室里大家都主动分享失败记录。久而久之，这成了研究|风气|。"],
+  "2014 Text 4|crafting ← craft":["形craft 原是手艺。像雕木头那样一刀刀修改课程，就是|精心制定|。","诀工匠琢玉一刀刀，老师改课一稿稿。craft 作动词，有|精心打磨|的味道。"],
+  "2014 Text 4|coherent":["故一串珠子靠一根线串起来。一篇文章也有条线，从头到尾才|连贯|。"],
+  "2014 Text 4|deprived ← deprive":["搭主动看谁拿走，被动看谁失去。be deprived of sleep，睡眠被|剥夺|了。"],
+  "2014 Text 4|routinely":["形routine 是固定流程。每天开机先检查，routinely 就是|例行地|做。"],
+  "2014 Text 4|interpretation":["故同一张老照片，爷爷说是告别，奶奶说是出发。两种说法，两种|解读|。"],
+  "2014 Text 4|proper":["搭鞋穿对码，话放对场合。the proper subject 是|恰当的|主题。"],
+  "2014 Text 4|implies ← imply":["辨说话人 imply，听话人 infer。说“屋里真冷”是|暗示|，听出该关窗是推断。"],
+  "2014 Text 4|grasp":["诀手里抓住绳，脑里抓住神。grasp the point，就是|领会|要点。"],
+  "2015 Text 1|abdicate":["故国王把王冠留在椅子上，自己空着手走下台阶。abdicate 表示|退位|，也能用来形容放弃职责。","诀王冠放下叫|退位|，责任放下叫弃责。abdicate 放下的是身份或职责。"],
+  "2015 Text 1|polarised ← polarise":["形polar 联想到南北两极。一场讨论把中间的人都拉向两端，意见|两极分化|。"],
+  "2015 Text 1|infested ← infest":["故掀开一块木板，底下密密麻麻全是虫。be infested with，里面|爬满|了害虫。"],
+  "2015 Text 1|inequalities ← inequality":["形equality 是天平平衡，in- 让一头沉下去，出现|不平等|。"],
+  "2015 Text 1|bizarre":["音bizarre 和 bazaar 同音。逛进一个集市，居然全在卖会飞的鱼，真|古怪|！","音联想“比萨”长了两只耳朵，还点名要吃披萨。bizarre 形容这件事很|离奇|。"],
+  "2015 Text 1|aristocratic":["形aristocrat 是贵族。给画像配上绣家徽的外套，立刻有了|贵族的|派头。"],
+  "2015 Text 1|eased ← ease":["故紧绷的绳子松一点，两个人也放低了嗓门。ease tensions，让紧张气氛|缓和|。"],
+  "2015 Text 1|everlasting":["形ever 一直，lasting 持续。两只钟轮流走，时间仿佛|永远|走不完。"],
+  "2015 Text 1|embodiment":["形看中间的 body。给抽象的勇气安上身体，那个挺身而出的人就是勇气的|化身|。"],
+  "2015 Text 1|nobility":["辨noble 可以指一位贵族。the nobility 镜头拉远，拍下整个|贵族阶层|。"],
+  "2015 Text 2|sort out":["搭sort 把乱线分开，out 抽出线头。sort out a problem，把问题|理清|。"],
+  "2015 Text 2|reinterpretation":["形interpretation 是解读，re- 让人再读一次。有了新史料，就得|重新解释|旧事。"],
+  "2015 Text 2|violates ← violate":["搭原则像一条线，脚一跨过去就 violate principles，|违背|原则。"],
+  "2015 Text 3|statistical":["形把一堆原始分数变成均值和图表，statistics 就派上用场了。statistical checks 是|统计|核查。"],
+  "2015 Text 3|diminishes ← diminish":["形盯住 diminish 中的 mini，想象屏幕上的图标缩成小点。影响力也能|逐渐减小|。","诀越写越小是 mini，越变越小 diminish。声音渐渐轻，影响慢慢|减弱|。"],
+  "2015 Text 3|foreseeable":["形fore 提前，see 看见，able 能。望远镜里能看见的那段未来是|可预见的|。"],
+  "2015 Text 4|unsettling":["形settle 让心落地，un- 又把心吊起来。unsettling news 是|令人不安的|消息。"],
+  "2015 Text 4|dearth":["形earth 地球前加 d，联想 dry。大地干得裂开，a dearth of water，水很|缺乏|。"],
+  "2015 Text 4|upset":["故一杯水被碰翻，刚画的图全湿了。杯子翻了，人也|心烦|了。"],
+  "2015 Text 4|sorting ← sort":["故快递员把包裹按城市投进不同格子。sorting 就像这样|分类|。"],
+  "2015 Text 4|distorted ← distort":["形想象哈哈镜把直尺照成了波浪。歪曲事实也像照哈哈镜，原貌被|扭曲|。"],
+  "2016 Text 1|prides ← pride":["搭pride oneself on，把勋章别在自己胸前。on 后面就是你|引以为傲|的事。"],
+  "2016 Text 1|compliance":["辨动作用 comply with，状态用 in compliance with。两种都说|遵守|规范。"],
+  "2016 Text 1|thrive":["故阳台上的薄荷从一小枝长满了三个花盆。它在这里 thrive，长得|茂盛|。"],
+  "2016 Text 2|proudest ← proud":["诀pride 是自豪感，proud 把感受讲。proudest moment 是|最自豪的|时刻。"],
+  "2016 Text 2|concrete":["故昨天还是草地，今天搅拌车一来，地上铺满了灰色的|混凝土|。"],
+  "2016 Text 2|sentiment":["搭把留言区当温度计。读 public sentiment，读的是公众的|情绪和看法|。"],
+  "2016 Text 2|overshadowed ← overshadow":["形shadow 是影子。大树的影子盖住小花，主角的光彩让配角|黯然失色|。"],
+  "2016 Text 2|reinforced ← reinforce":["形force 是力量。薄板背后再添一根筋，板子就被|加固|了。"],
+  "2016 Text 2|disregard":["形regard 会在意，disregard 把提醒扔一边。警示牌前照走，表现出|漠视|。"],
+  "2016 Text 2|appreciation":["故从“看不懂”到“原来这条街这样设计真方便”。这种认可和|欣赏|就是 appreciation。"],
+  "2016 Text 2|enviable":["形envy 是羡慕。他有间能看海的自习室，enviable 说的就是这间|令人羡慕的|屋子。"],
+  "2016 Text 3|prosecutions ← prosecution":["辨prosecute 把案件诉到法庭，prosecution 强调|起诉|这一步，还没说判决结果。"],
+  "2016 Text 3|halo":["故照片里头顶加个金圈，连小缺点都显得可爱。一个优点照亮全部，就是|光环|效应。"],
+  "2016 Text 3|penalties ← penalty":["诀球场点球，路边罚单。penalty 一个词，都和|处罚|有关。"],
+  "2016 Text 3|banking on ← bank on":["搭把希望全存进一家 bank。bank on him，成不成就|指望|他了。"],
+  "2016 Text 3|malpractices ← malpractice":["形mal- 带来坏的意思。practice 做法前加它，从正常执业变成|不当行为|。"],
+  "2016 Text 3|defamed ← defame":["形fame 是名声。给人编造一条丑闻，往名声上抹黑，就是|诽谤|。"],
+  "2016 Text 3|penalized ← penalize":["辨penalty 是罚单，penalize 是开罚单的动作。因迟到被|处罚|，用 be penalized for。"],
+  "2016 Text 4|nostalgia":["故旧手机忽然响起高中下课铃，眼前一下变回那条走廊。这份|怀旧|叫 nostalgia。","诀旧歌响，老街长，人在今天心在往常。nostalgia 是一份|怀旧|情。"],
+  "2016 Text 4|infrastructure":["形infra- 在下方，structure 是结构。脚下的水管、电缆和路网，都是城市的|基础设施|。"],
+  "2016 Text 4|figure out":["搭一道题画个 figure 图，算出 figure 数，终于 figure out，|弄明白|了。"],
+  "2016 Text 4|accelerate":["故踩下汽车的 accelerator，速度表上的指针往右走。accelerate 就是|加速|。"],
+  "2016 Text 4|streaming":["形stream 是小溪。视频像水一样边流边看，不用等整桶装满，叫|流媒体|。"],
+  "2016 Text 4|blunder":["故老师把答案当试卷发了下去。全班愣了三秒，他才发现自己犯了个|大错|。"],
+  "2016 Text 4|legacy":["故老师傅留下两样东西，一本手册和一台老机器。前者是|遗产|，后者是沿用的老设备。"],
+  "2016 Text 4|aggressive":["辨用在开拓市场上是积极进取，用在逢人就吵上是|好斗|。看这股冲劲朝着谁。"],
+  "2016 Text 4|strategic adjustments ← strategic adjustment":["搭棋下一半，从守角改成争中腹。strategy 是全局打法，换打法叫|战略性调整|。"],
+  "2016 Text 4|restore":["故旧照片褪了色，按下 restore，原来的颜色又回来了。restore 就是|恢复|原样。"],
+  "2016 Text 4|glory":["搭老球场挂满冠军旗。说 past glory，想的是看台坐满时的昔日|辉煌|。"],
+  "2016 Text 4|cherish":["音开头听着像 cherry。想象把最后一颗樱桃留给最|珍爱|的人。"],
+  "2017 Text 1|terrorists ← terrorist":["形terror 是恐怖，-ist 指人。新闻中制造恐怖事件的人称为|恐怖分子|。"],
+  "2017 Text 1|stuck ← stick":["辨stick 是粘住，stuck 是粘住后的状态。安检队纹丝不动，旅客都|被困住|了。"],
+  "2017 Text 2|esteemed":["搭写信开头称 esteemed colleagues，就像中文写“|尊敬的|各位同事”。"],
+  "2017 Text 2|erupted ← erupt":["故火山突然喷发，人群忽然高呼。岩浆和抗议都能 erupt，突然|爆发|。"],
+  "2017 Text 2|sacred":["辨sacred 和 scared 都有 a、c。a 站前，圣地|神圣|。c 抢先，心里害怕。"],
+  "2017 Text 2|sovereign":["故自己的家门自己拿钥匙，自己的国家自己作主。a sovereign nation 是|拥有主权的|国家。","形想象王冠上刻着 sovereign。谁能自己决定国家的事，谁就拥有|主权|。"],
+  "2017 Text 2|disassemble":["形assemble 把零件装成望远镜，dis- 让过程倒放。镜片、支架逐个|拆下|。","故把拆开的轴承摆满桌，再按原样装好。摆满桌这一步 disassemble，就是|拆卸|。"],
+  "2017 Text 2|heritage":["故祖母把手艺教给母亲，母亲又教给你。一代代传下来的，是文化|遗产|。"],
+  "2017 Text 2|regrettable":["辨regretful 说人后悔，regrettable 说事可惜。错过末班车这件事|令人遗憾|。"],
+  "2017 Text 2|decline":["形把 decline 尾部的 line 画成下坡线。一门学科的热度沿线|下降|。"],
+  "2017 Text 2|deemed ← deem":["搭be deemed 后面像盖一枚评审章。deemed ideal，就是被|认为|很理想。"],
+  "2017 Text 2|astronomical":["搭看星星的地点叫天文观测点，数星星般的账单就是|天文数字般的|巨款。"],
+  "2017 Text 2|humiliating":["故名字被贴在全校通报上，他恨不得钻进地缝。那是一段|令人屈辱的|经历。"],
+  "2017 Text 2|astronomy":["形想起 astronaut 宇航员和一片星空。坐在望远镜前研究星体的学科是|天文学|。"],
+  "2017 Text 2|hesitancy":["故手已经伸到门铃前，又缩回两厘米。那两厘米就是 hesitancy，心里的|迟疑|。"],
+  "2017 Text 3|predicted ← predict":["形pre- 提前说。比赛还没开场就说出比分，是在|预测|结果。"],
+  "2017 Text 3|forecasted ← forecast":["搭weather forecast 是天气预报。把天气换成经济，仍然是往前看、作|预测|。"],
+  "2017 Text 3|identified ← identify":["搭identify A with B，想象把 A、B 贴上同一张身份标签，便把两者|等同|了。"],
+  "2017 Text 3|policymakers ← policymaker":["形policy 是政策，maker 是制定的人。给政策文件签发的人就是|政策制定者|。"],
+  "2017 Text 3|sponsored ← sponsor":["故球衣上为什么印着一家牛奶厂？它给球队出了钱，|赞助|了比赛。"],
+  "2017 Text 3|criteria ← criterion":["诀一条 criterion，多条 criteria。量尺可有好几把，每把都是评判|标准|。"],
+  "2017 Text 3|enlightening":["形light 亮起来了。老师只画了一条辅助线，全班恍然大悟，这一笔很|有启发性|。"],
+  "2017 Text 3|foreshadows ← foreshadow":["形人还没进门，shadow 影子先到了。fore 让影子走在前头，|预示|来人。","诀人未到，影先行。foreshadow 走在前，故事结局早有|预兆|。"],
+  "2017 Text 4|integrity":["故没人看见时，出纳也把多出的一块钱记入账本。这一块钱见|正直|。"],
+  "2017 Text 4|transparency":["形把办公室的墙换成玻璃，每笔花销都看得见。看得越清，|透明度|越高。"],
+  "2017 Text 4|duties ← duty":["搭on duty 是在值班。翻开值班表，下面列的每一项都是你的|职责|。"],
+  "2017 Text 4|compromise":["故一方要八点开会，一方要十点，最后定在九点。两边各退一步，达成|妥协|。"],
+  "2017 Text 4|contemptuous":["故他瞥了一眼方案，鼻子里哼了一声。be contemptuous of 写的就是那份|轻蔑|。"],
+  "2017 Text 4|concrete":["辨把计划浇成 concrete 混凝土，能摸得着。concrete returns 是|实实在在的|回报。"],
+  "2017 Text 4|sizable":["形看到 size 想尺寸。快递大到门都进不来，a sizable package 体积|相当大|。"],
+  "2017 Text 4|constituents ← constituent":["故议员回乡开会，台下坐的是当初把他选上去的人。他们就是该选区的|选民|。"],
+  "2017 Text 4|sarcastic":["故你迟到一小时，同学抬手看表说“你可真准时”。夸的话，|讽刺|的口气。"],
+  "2018 Text 1|dismiss":["搭手机通知一划就消失。dismiss a possibility，随手把一种可能性|排除|掉。"],
+  "2018 Text 1|squeezed ← squeeze":["音联想“丝瓜汁”。把丝瓜放进榨汁机，用力|挤压|才出汁。"],
+  "2018 Text 1|widening ← widen":["形wide 是宽，-en 让它变宽。两条收入曲线越走越远，差距不断|扩大|。"],
+  "2018 Text 1|groundless":["形grounds 是根据，-less 表示没有。groundless 像楼悬在空中，|毫无根据|。"],
+  "2018 Text 2|sharpen":["诀铅笔越削越尖，手艺越练越精。sharpen skills，|提高|技能。"],
+  "2018 Text 2|boast":["形给 toast 吐司的 t 换成 b。面包涨得比桌子还大，像他又在|吹牛|。"],
+  "2018 Text 2|diverse":["搭新闻、访谈、日记都拿来核对。diverse sources，来源|多种多样|。"],
+  "2018 Text 3|applied ← apply":["搭apply A to B，像把胶水 A 涂到纸 B 上。读题时把公式|应用|到问题上。"],
+  "2018 Text 3|tech":["形technology 收短成 tech。看到 tech companies，先想到|科技|公司。"],
+  "2018 Text 3|giants ← giant":["故童话里的巨人比楼高。商业报道里的 giant 体量也大，是行业|巨头|。"],
+  "2018 Text 3|commissioner":["形commission 可指委员会，-er 让你看见具体的人。information commissioner 是信息|专员|。"],
+  "2018 Text 3|damning":["故原本还能解释，一段录像放完全场沉默。damning evidence 是对当事人|极为不利的|证据。"],
+  "2018 Text 3|handed over ← hand over":["形hand 手，over 到另一边。一双手递给另一双手，完成|移交|。"],
+  "2018 Text 3|trust":["辨看到 NHS trust，想象门口挂着医院牌子。这里的 trust 指负责医疗服务的|机构|。"],
+  "2018 Text 3|distinction":["搭在两个相似词中间画根分界线。draw a distinction，把两者的|区别|说清。"],
+  "2018 Text 3|misses ← miss":["搭瞄准靶心却打偏。miss the point，就像听了半天却|没抓住|要点。"],
+  "2018 Text 3|processing":["故工厂把原料加工成零件，电脑把数据整理成图表。两条流水线都在做|处理|。"],
+  "2018 Text 3|aggregation":["故一百张小票倒进一个漏斗，出口只剩一个总数。data aggregation 就是数据|汇总|。"],
+  "2018 Text 3|possession":["形possess 是拥有。把钥匙握在手里，in possession of 表示已经|持有|。"],
+  "2018 Text 3|bits ← bit":["辨a bit 是一点点。电脑里的一小格只放 0 或 1，这一格是一|比特|。"],
+  "2018 Text 3|identifiable":["形identify 认出，-able 能。照片虽然模糊，但凭那顶帽子仍然|能辨认|出他。"],
+  "2018 Text 3|algorithms ← algorithm":["故把“从大到小排队”的每一步写清，让电脑照做。这一套步骤就是|算法|。"],
+  "2018 Text 3|pharma":["形pharmacy 是药房。把镜头从柜台拉到背后的厂商，Big Pharma 指大型|制药企业|。"],
+  "2018 Text 3|gigantic":["形把 giant 巨人写成占满整块黑板的大字。gigantic 形容这种|巨大|的尺寸。"],
+  "2018 Text 4|fiscal":["搭日历第一页是新年，账本第一页是财年。fiscal year 用来算|财政|收支。"],
+  "2018 Text 4|revenue":["辨水流进水库，钱流进账本。revenue 是流进来的|收入|，扣掉成本才看利润。"],
+  "2018 Text 4|unfunded":["形fund 是资金，un- 让钱袋空了。欠条已写，钱却|尚未落实|。"],
+  "2018 Text 4|retirement":["形retire 脱下工装。加上 -ment，开始不用打卡的|退休|生活。"],
+  "2018 Text 4|squeeze":["故左边是房租，右边是账单，钱包被夹得扁扁的。a financial squeeze 指|资金紧张|。"],
+  "2018 Text 4|permanently":["辨用铅笔写是暂时的，用 permanent marker 写就想让字迹|长久地|留下。"],
+  "2018 Text 4|status quo":["搭给今天拍张照，按下暂停键。maintain the status quo 就是维持|现状|。"],
+  "2018 Text 4|Democrats ← Democrat":["形Democratic Party 是美国民主党。党名里的 Democratic 换成 Democrat，就指一位|民主党人|。"],
+  "2018 Text 4|heaviest ← heavy":["辨heavy user 的“重”落在用量上。heaviest users 是|用得最多的|那群人。"],
+  "2018 Text 4|retirees ← retiree":["诀retire 退休，retirement 说阶段。词尾再加一个 e，retiree 指|退休的人|。"],
+  "2018 Text 4|bare":["音bare 和 bear 同音。熊把蜂巢舔得光秃秃，bare minimum 只剩|最低限度|。"],
+  "2018 Text 4|omission":["形omit 是漏掉。姓名栏填了姓却漏了名，空白处就是一处|遗漏|。"],
+  "2018 Text 4|personnel":["辨personal 强调个人，personnel 多看词尾的 nel，想象名册上排满了|员工|。"],
+  "2018 Text 4|eliminating ← eliminate":["故淘汰赛每轮划掉一行名字。若划掉的是一项收费，就是|取消|这笔费用。"],
+  "2018 Text 4|consensus":["形把大家的 sense 想法放在一起。十人讨论后签下同一句话，达成|共识|。","诀十个人，十张嘴，最后说成一句话。reach a consensus，达成|一致|。"],
+  "2018 Text 4|interference":["故两个人通话，第三道声音突然插进来。电波是干扰，别人插手是|干涉|。"],
+  "2018 Text 4|inadequate":["形adequate 够用，in- 把“够”翻过来。十个人只有三把椅子，数量|不足|。"],
+  "2018 Text 4|shrinking ← shrink":["故毛衣一洗，从爸爸的尺码变成弟弟的尺码。衣服缩水，市场也能|萎缩|。"],
+  "2018 Text 4|discontent":["形content 是满意，dis- 翻转心情。笑脸一反，嘴角向下，就成了|不满|。"],
+  "2018 Text 4|Band-Aid":["故水管漏了，先贴块创可贴顶一会儿。Band-Aid 借指治标的|权宜之计|。"],
+  "2018 Text 4|insisting ← insist":["搭别人连说三次“不行”，他仍说“I insist”。insist on，|坚持要求|。"],
+  "2018 Text 4|incompetence":["形competence 能胜任，in- 把合格章划掉。事事做不成，显得|无能|。"],
+  "2018 Text 4|gratitude":["形grateful 说我心怀感激，gratitude 是把这份|谢意|装进感谢信。"],
+  "2019 Text 1|corporations ← corporation":["诀公司名后看见 Corp.，展开 corporation。一个 s 往后站，多家|企业|排成串。"],
+  "2019 Text 1|quotes ← quote":["形画一对 quotation marks 引号，里面装着你从别人那里|引用|的原话。"],
+  "2019 Text 1|plums ← plum":["故果盘里只剩一颗最甜的李子，人人都想抢。a plum 也可比喻|好东西|。"],
+  "2019 Text 1|pudding":["音pudding 听起来就像“布丁”。勺子轻轻一碰，盘里的|甜点|晃了三晃。"],
+  "2019 Text 1|dubbed ← dub":["搭大家给总拿第一的人贴上“冠军收割机”的标签。be dubbed 就是|被称为|。"],
+  "2019 Text 1|equities ← equity":["辨股东拥有公司的一小块。投资栏里出现 equities，想到能买卖的|股票|。"],
+  "2019 Text 1|performance":["搭舞台看表演，报表看|业绩|。performance bonus 就是按工作表现发的奖金。"],
+  "2019 Text 1|substantial":["形substance 是实实在在的东西。把一叠厚厚的钞票放手上，a substantial sum 数目|可观|。"],
+  "2019 Text 1|disclosure":["形联想把 closed 的文件夹打开。disclosure 把藏在里面的资料|公开|。"],
+  "2019 Text 1|compensation":["辨招聘页列工资、奖金和福利，合起来是 compensation，员工的|薪酬|。"],
+  "2019 Text 1|stakeholders ← stakeholder":["辨shareholder 手里有股票，stakeholder 切身利益受影响。供应商也能是|利益相关者|。"],
+  "2019 Text 1|adverse":["辨人不愿意用 averse，条件糟糕用 adverse。暴雨是 adverse weather，天气|不利|。"],
+  "2019 Text 1|obstacles ← obstacle":["搭想开店，房租却太高。Rent is an obstacle to opening a shop。租金成了开店的|障碍|。"],
+  "2019 Text 1|prevalence":["故走过十条街，九条街都有人穿同款鞋。prevalence 说一种现象有多|普遍|。"],
+  "2019 Text 1|decisiveness":["形decide 做决定，decisive 当机立断。两秒就拍板，见的是|决断力|。"],
+  "2019 Text 1|frustration":["故做题两小时，答案又差一个负号。摔下笔那一刻的|挫败感|就是 frustration。"],
+  "2019 Text 1|imposed ← impose":["搭把新规定像重物一样放到桌上。impose A on B，把 A |强加|给 B。"],
+  "2019 Text 2|buried ← bury":["音bury 和 berry 同音。松鼠把一颗莓果 berry |埋|在树下，来年却找不到了。","故考点藏在长句第四行，像宝物藏在地底。be buried deep in，深深|埋藏|在其中。"],
+  "2019 Text 2|calculating ← calculate":["故你输入 37 × 9，屏幕很快跳出 333。按下等号时，机器就在|计算|。"],
+  "2019 Text 2|subsequent":["形sequence 是一列顺序。第一张照片拍出发，subsequent photos 拍|随后|的旅程。"],
+  "2019 Text 2|satisfies ← satisfy":["辨一道题满足所有条件，老师也满意了。satisfy requirements 指|符合|要求。"],
+  "2019 Text 2|expectations ← expectation":["形expect 是期待。拆快递前脑中那件完美的衣服，就是你的|预期|。"],
+  "2019 Text 2|counterbalance":["形天平一边多一斤，另一边也添一斤。counterbalance 用反向重量把差值|抵消|。"],
+  "2019 Text 2|complement":["搭他擅长画图，你擅长计算。complement each other，两个人刚好|互补|。"],
+  "2019 Text 2|identical":["形联想两张打印出的同一份 ID。连划痕的位置都|完全相同|，就是 identical。"],
+  "2019 Text 2|contradictory":["故门上同时贴着“全天开放”和“今日闭馆”。两张告示|自相矛盾|。"],
+  "2019 Text 2|counts ← count":["搭重考三次，老师说 Only one counts。三次里只有一次|计入|总分。"],
+  "2019 Text 2|enrollments ← enrollment":["形enroll 是注册。新生名册一行一人，数一数总行数就知道|入学人数|。"],
+  "2019 Text 3|speculative":["故把“如果人能倒着生活”写成小说。speculative fiction 从一个|推想|出发。"],
+  "2019 Text 3|foreshadow":["故电影开头，晴天里出现一把破伞。结尾暴雨到来，才懂它早有|预示|。"],
+  "2019 Text 3|fascinated ← fascinate":["搭be fascinated by，by 后面放吸引你的东西。看星空看得忘了回家，就是|着迷|了。"],
+  "2019 Text 3|reproduced ← reproduce":["形produce 做出来，re- 再做一次。把名画原样|复制|一份。"],
+  "2019 Text 3|neuroscientist":["形neuro- 联想到神经，scientist 是科学家。研究大脑和神经的就是|神经科学家|。"],
+  "2019 Text 3|consciousness":["故醒来，先听见闹钟，再想起今天要考试。regain consciousness 是恢复|意识|。"],
+  "2019 Text 3|split-second":["形split 切开，second 一秒。把一秒切成薄片，只留|一瞬间|。"],
+  "2019 Text 3|combination":["形combine 是合起来。三位数拨到一起，正确的|组合|才能开锁。"],
+  "2019 Text 3|instant":["搭instant coffee 热水一冲就好。instant reply 是|即时|回复。"],
+  "2019 Text 3|reflexes ← reflex":["故球突然飞到眼前，来不及想，眼睛已经眨了。这是|本能反应|。"],
+  "2019 Text 3|ears ← ear":["形看 hear 里面藏着 ear。听见声音，靠的就是|耳朵|。"],
+  "2019 Text 3|sophisticated":["故手表小小一块，打开却有上百个零件紧密配合。sophisticated machinery 很|精密|。"],
+  "2019 Text 3|pledged ← pledge":["故在志愿书上签名，当众读出自己愿意做的事。a pledge 是郑重的|承诺|。"],
+  "2019 Text 3|weapons ← weapon":["搭辩论赛上，确凿的证据是最有力的 weapon。这里把证据比成|武器|。"],
+  "2019 Text 3|surveillance":["故值班室一面墙的屏幕都在播放实时画面。under surveillance，正处在|监控|之下。"],
+  "2019 Text 3|vague":["故约见面只说“改天，老地方”，时间地点都不清楚。a vague answer 很|含糊|。"],
+  "2019 Text 3|represents ← represent":["搭地图上一个蓝点 represent 一座湖。一个小符号能|代表|一件大事物。"],
+  "2019 Text 3|fascinates ← fascinate":["辨The puzzle fascinates me。谜题主动把我吸住，它|使我着迷|。换我开头就用 I am fascinated。"],
+  "2019 Text 3|sparked ← spark":["故一颗小火花点亮整条灯带。一个提问也能 spark a debate，|引发|一场争论。"],
+  "2019 Text 3|capacity":["诀水杯能装多少看|容量|，人能做到多少看能力。两个“能”都用 capacity。"],
+  "2019 Text 3|curiosity":["形curious 的小孩总问为什么。把一串问号装进脑袋，就是|好奇心|。"],
+  "2019 Text 3|affirmation":["形affirm 原本就说“是”。老师听完用力点头，这个动作是对你的|肯定|。"],
+  "2019 Text 3|predicting ← predict":["搭比赛明天才开始，今天先报出赢家。predict the result 就是|预测|结果。"],
+  "2019 Text 4|overruled ← overrule":["形上级把原来的 rule 盖住，再写一条决定。overrule 是|推翻|原判。"],
+  "2019 Text 4|shipping ← ship":["辨ship 作名词是船，作动词是|发货运送|。即使货车来送，也能写 shipped。"],
+  "2019 Text 4|warehouse":["形ware 货物，house 房子。成箱货物住的大房子叫|仓库|。"],
+  "2019 Text 4|charged ← charge":["搭They charged me ten yuan。人放前，钱放后，从我这里|收取|了十元。"],
+  "2019 Text 4|ruling":["辨rule 是规则，法官依据规则作出的正式决定叫 a ruling，一项|裁决|。"],
+  "2019 Text 4|addresses ← address":["故快递单上，名字后面那串省、市、路、门牌号才是包裹要去的|地址|。"],
+  "2019 Text 4|headaches ← headache":["形head 头，ache 疼。三份表格互相对不上，真是一件让人头疼的|麻烦事|。"],
+  "2019 Text 4|complying with ← comply with":["搭每对照一条规定，就在清单打个勾。comply with the law，|遵守|法律。"],
+  "2019 Text 4|council":["音council 和 counsel 同音。想象一桌人开会，council 是|委员会|，counsel 是席上的建议。"],
+  "2019 Text 4|advocacy":["形advocate 是出面支持的人，advocacy 是他们举牌、写信、发声的|倡导|行动。"],
+  "2019 Text 4|presence":["辨点名答 present 表示到场。店铺在当地真有门面，叫 physical presence，实体|存在|。"],
+  "2019 Text 4|factual":["形fact 事实后加 -ual。记录里每一句都能找到证据，才算|基于事实的|。"],
+  "2019 Text 4|account":["搭give an account of the trip，像把行程从头到尾讲给朋友听。这里要的是|叙述|。"],
+  "2020 Text 1|awarded ← award":["故奖杯摆着是 an award，校长递到你手里，award 就变成动作“|颁发|”。"],
+  "2020 Text 1|avalanche":["故手机刚开机，未读消息像山上积雪一起滑下来。an avalanche of messages，消息|雪崩般涌来|。","诀山上雪一片，邮箱信成千。雪崩看 avalanche，消息借它说|大量涌来|。"],
+  "2020 Text 1|booby prize":["故最后一名也被叫上了领奖台，拿到一只写着“下次加油”的杯子。这是|安慰奖|。"],
+  "2020 Text 1|prestigious":["形prestige 是声望。把它挂在校门口，a prestigious college 就是|享有盛名的|学院。"],
+  "2020 Text 1|bagged ← bag":["故领奖时把奖牌往 bag 袋子里一装。bag a prize 就是把奖项|收入囊中|。"],
+  "2020 Text 1|desperation":["故末班车开走，手机又没电，他向每辆路过的车招手。desperation 是走投无路的|绝望|。"],
+  "2020 Text 1|reinvent":["形invent 是发明，re- 再来。老书店变成深夜剧场，等于把自己|重新塑造|了一遍。"],
+  "2020 Text 1|prominence":["搭小演员的名字从字幕最后挪到海报正中。rise to prominence，一跃|成名|。"],
+  "2020 Text 1|aspirations ← aspiration":["辨把愿望写在纸上叫 aspiration，把计划落实叫 action。心里先有了|抱负|。"],
+  "2020 Text 1|bolder ← bold":["辨电脑里 B 是 bold 粗体。字要醒目就加粗，人敢迈步就|大胆|。"],
+  "2020 Text 1|authorities ← authority":["搭the authorities 发来正式通知。复数出现时，想想发文件的|当局|。"],
+  "2020 Text 1|honouring ← honour":["辨honour 比 honor 多了 u，两种拼法都能在颁奖礼上|表彰|优秀的人。"],
+  "2020 Text 1|facilities ← facility":["故看房时问有没有健身房、泳池、停车位。你问的这些配套|设施|叫 facilities。"],
+  "2020 Text 1|consolidate":["形中间藏着 solid 牢固。把几股细绳拧成一根粗绳，既合并又|巩固|。"],
+  "2020 Text 1|compromise":["诀双方让步是妥协，原则让步有代价。compromise safety，安全会|受损|。","故设计组愿意晚一天交图，却不肯降低精度。交期可以妥协，精度不能|牺牲|。"],
+  "2020 Text 1|inaccessible":["形access 是入口，in- 把门封住。无路上山，山顶变得|难以到达|。"],
+  "2020 Text 1|endeavours ← endeavour":["搭每次爬坡都多走十步。endeavour to reach the top，|努力|登顶。"],
+  "2020 Text 1|commits ← commit":["辨commit to a goal 是|致力于|目标，commit a crime 是犯罪。看清后面接什么。"],
+  "2020 Text 2|supply":["搭水箱连着每户水龙头。supply homes with water，给住户|供应|水。with 后面放给出的东西。"],
+  "2020 Text 2|routinely":["诀起床洗漱一二三，流程每天走一遍。routinely 说事情|照常|做。"],
+  "2020 Text 2|rest":["辨十人中三人去休息 rest，the rest of the team 是|其余的|七人。"],
+  "2020 Text 2|figures ← figure":["搭新闻里的 sales figures 是一串销售|数字|，public figures 却是一群公众人物。"],
+  "2020 Text 2|drastic":["故书架挪一格没用，索性拆掉整面墙。drastic change 是|大刀阔斧的|改变。"],
+  "2020 Text 2|reaction":["形先有 action 动作，再有 reaction |反应|。一手按弹簧，弹簧顶回来。"],
+  "2020 Text 2|paywalled ← paywall":["形pay 付钱，wall 墙。文章读到一半撞上墙，|付费|才能继续读。"],
+  "2020 Text 2|ecosystem":["形eco 加 system。草、兔子、土壤互相影响，一起组成|生态系统|。"],
+  "2020 Text 2|bodies ← body":["辨body 可以是一个人的身体，也能是一群人组成的|机构|。funding body 专门给项目出资。"],
+  "2020 Text 2|terms ← term":["搭点“我同意”前滑过的那一长页，里面一条一条就是 terms，协议|条款|。"],
+  "2020 Text 2|release":["故新歌原先锁在录音室，今天一放出来，人人都能听了。release 是公开|发布|。"],
+  "2020 Text 2|status":["搭名字在名单上越排越靠前。social status 看的是一个人在社会上的|地位|。"],
+  "2020 Text 2|huge":["故一只西瓜占了两张课桌。念 huge 时双手往两边张，想象它有多|巨大|。"],
+  "2020 Text 2|thrived ← thrive":["搭鱼靠水，店靠回头客。thrive on 后面放的，就是让它|兴旺|起来的条件。","诀小树见阳长得旺，小店见客生意旺。thrive on 靠什么|兴旺|，往 on 后面望。"],
+  "2020 Text 2|reviewed ← review":["形re- 再，view 看。预算拍板前拿来再看一遍，就是|审查评估|。"],
+  "2020 Text 2|financed ← finance":["搭finance a project，像给项目的空钱包放入第一笔钱。作动词指|提供资金|。"],
+  "2020 Text 2|relieved":["故以为准考证丢了，翻开书，它正夹在里面。那一下|松了口气|就是 relieved。"],
+  "2020 Text 2|burdens ← burden":["故肩上一袋米，心上一笔债。一种压肩，一种压心，都叫|负担|。"],
+  "2020 Text 2|triumphs ← triumph":["搭triumph over 像冠军跨过终点线。over 后面接被你|战胜|的困难。"],
+  "2020 Text 3|progressives ← progressive":["形progress 是进步。举着改革方案走在前面的人，叫|进步人士|。"],
+  "2020 Text 3|diversity":["形一排 diverse 的花，颜色、形状各异。放在一个花园里，就有了|多样性|。"],
+  "2020 Text 3|mandates ← mandate":["辨建议写“可以”，mandate 写“必须”。看到这个动词，留意谁在|强制规定|。"],
+  "2020 Text 3|commissions ← commission":["搭委员会开会，销售员拿钱。a commission 可指委员会，earn a commission 是赚|佣金|。"],
+  "2020 Text 3|seats ← seat":["故董事会长桌旁多摆一把椅子，代表多出一个董事|席位|。"],
+  "2020 Text 3|gender":["搭表格里 name 填名字，gender 填|性别|。gender quotas 按这一栏分配名额。"],
+  "2020 Text 3|prior":["诀prior 在前，after 在后。prior experience 是|以往的|经验。"],
+  "2020 Text 3|discrimination":["故能力相同的两份简历，只因性别不同就淘汰一份。这种区别对待叫|歧视|。"],
+  "2020 Text 3|violates ← violate":["搭violate a law 是违反法律，violate rights 是|侵犯|权利。动作相同，宾语不同。"],
+  "2020 Text 3|participation":["形记住 part。一群人排戏，你也在里面有一份，take part 就是|参与|。"],
+  "2020 Text 3|corporate":["形corporation 是公司，换上 -ate。corporate culture 指|企业的|文化。"],
+  "2020 Text 3|exactly":["故你猜 3.14，计算器也显示 3.14。对方说 Exactly！|正是|这个数。"],
+  "2020 Text 3|scoop up":["故勺子 scoop 一下舀起一大勺。大公司也能一把|抢占|大片市场。"],
+  "2020 Text 3|sponsored ← sponsor":["辨sponsor a team 给球队出钱，sponsor a bill 在议会|提出|法案。"],
+  "2020 Text 3|pose":["搭pose a question 是提出问题，pose a threat 像把危险摆到面前，|构成|威胁。"],
+  "2020 Text 3|irritated ← irritate":["故旁边的人每隔三秒按一次圆珠笔。咔嗒、咔嗒，听得你直|冒火|。"],
+  "2020 Text 3|pressure":["形press 是按下。手指越往下按，弹簧感受到的|压力|越大。"],
+  "2020 Text 3|objection":["形会场有人站起来说 I object。把他说的那条|异议|写入记录，就是 an objection。"],
+  "2020 Text 3|feasibility":["形feasible 是能做成的。设计落地前先问“做得出来吗”，这一步在看|可行性|。"],
+  "2020 Text 3|prime":["诀prime 排头名，先把大事拎。prime concern 是|首要的|考虑。"],
+  "2020 Text 4|multinationals ← multinational":["形multi- 多，national 国家的。办公楼开到多个国家，就成了|跨国公司|。"],
+  "2020 Text 4|unilateral":["形uni- 一，lateral 侧面。会议桌只有一边的人作决定，是|单方面的|决定。"],
+  "2020 Text 4|instead":["搭I ordered tea instead。本来想喝咖啡，结果|改成|了茶。instead 提醒你找替代项。"],
+  "2020 Text 4|alphabet soup":["故把一把 ABC 字母面倒进汤里，满碗看不懂的缩写。alphabet soup 指|一堆难懂的缩略词|。"],
+  "2020 Text 4|countermeasures ← countermeasure":["形measure 是措施。对方出一招，这边 counter 回一招，就是|反制措施|。"],
+  "2020 Text 4|resisted ← resist":["搭面前有块蛋糕，伸出手又缩回来。resist temptation，|抵制|诱惑。"],
+  "2020 Text 4|readjusted ← readjust":["形adjust 好的座椅被人挪了，re- 提醒你要|重新调节|。"],
+  "2020 Text 4|immediately":["诀immediate 不用等，-ly 跟着动。reply immediately，|马上|回复。"],
+  "2021 Text 1|grimly":["故站长看了一眼停运通知，沉着脸摇头。grimly 让你听出他说话时的|严峻|语气。"],
+  "2021 Text 1|ritual":["故开考前总把两支笔平行放好，再深呼吸。这个固定小仪式是你的|惯例|。"],
+  "2021 Text 1|borne ← bear":["辨bear 能扛，borne 已扛。costs borne by 后面跟的是|承担|费用的人。"],
+  "2021 Text 1|trumpeting ← trumpet":["故trumpet 是小号。拿个大喇叭到处说自己的成绩，就是|大肆宣扬|。"],
+  "2021 Text 1|substantial":["搭一笔钱能修一座车站。substantial investment 强调这笔投资|数额很大|。"],
+  "2021 Text 1|strikes ← strike":["故工厂钟响，所有人一起放下工具走出车间。go on strike，集体|罢工|。"],
+  "2021 Text 1|cramped":["形cramp 让人想到抽筋。座位小得腿都伸不直，坐久要抽筋，真|狭窄|。"],
+  "2021 Text 1|punctuated ← punctuate":["形punctuation 是标点。咳嗽声像一串逗号插进讲话里，|不时打断|它。"],
+  "2021 Text 1|incompetently":["形competent 能胜任，in- 否定，-ly 描述做法。排班排得车车撞点，处理得很|不称职|。"],
+  "2021 Text 1|with a vengeance":["故以为雨停了，结果像回来报仇 vengeance 一样下得更大。with a vengeance 表示|变本加厉地|。"],
+  "2021 Text 1|compensation":["辨上班拿 compensation 是薪酬，列车晚点收到 compensation 是|赔偿|。"],
+  "2021 Text 1|adequate":["辨adequate 是带了十把伞，正好每人一把。强调|够用|，未必有富余。"],
+  "2021 Text 1|nationalisation":["形nation 是国家。企业的所有权转到国家手里，过程叫|国有化|。"],
+  "2021 Text 1|sustainable":["故每年种回和采掉的一样多，明年还能接着做。sustainable 要能|持续下去|。"],
+  "2021 Text 2|deforestation":["形单词中间一片 forest 森林，de- 让树一排排消失。deforestation 就是|毁林|。"],
+  "2021 Text 2|antipoverty":["形anti- 反对，poverty 贫困。antipoverty programs 是帮助人摆脱贫困的|扶贫|项目。"],
+  "2021 Text 2|phasing in ← phase in":["诀phase 分阶段，in 进 out 出。新规|逐步引入|，旧规逐步退出。","故先一个班试用，再一个年级，最后全校换新书。这个过程叫|分阶段引入|。"],
+  "2021 Text 2|alleviation":["故背包太沉，分一半给同伴，肩膀轻了。poverty alleviation 是让贫困程度|减轻|。"],
+  "2021 Text 2|makeshift":["故下雨没伞，拿书包顶在头上当雨棚。makeshift 说的是|临时凑合的|东西。"],
+  "2021 Text 2|inclement":["辨clement 可以形容温和，in- 一来，刮风又下雨。inclement weather 是|恶劣的|天气。"],
+  "2021 Text 2|harvests ← harvest":["故春天数播下几颗种，秋天数装满几袋粮。harvest 看秋天的|收成|。"],
+  "2021 Text 2|commonalities ← commonality":["形common 是共同。两个圆叠在一起，把重合部分涂上色，就是它们的|共同点|。"],
+  "2021 Text 2|transferability":["形transfer 转移，ability 能力。一个村的做法换个村还能用吗？这叫|可推广性|。"],
+  "2021 Text 2|poverty":["辨poor 描述人穷，poverty 给这种处境起名。lift people out of poverty 就是帮人摆脱|贫困|。"],
+  "2021 Text 2|emissions ← emission":["形emit 是往外放。烟囱里往外冒的那些东西，就叫|排放物|。"],
+  "2021 Text 2|facilitate":["故台阶旁加条坡道，行李箱就能直接拉上楼。facilitate 让一件事|更容易做|。"],
+  "2021 Text 2|degradation":["形grade 是等级，de- 往下掉。清水变浑水，就是环境|恶化|。"],
+  "2021 Text 2|acceptance":["搭收到一封接收信，投稿页面从待审变成 accepted。acceptance 就是被|接受|。"],
+  "2021 Text 2|debates ← debate":["故同一问题摆两排桌子，正方反方轮流发言。a debate 是一场|辩论|。"],
+  "2021 Text 3|re-evaluate":["形evaluate 打分，re- 再来一次。新证据出现，旧结论要|重新评价|。"],
+  "2021 Text 3|preoccupied":["形脑子里那把椅子已被心事提前 occupy。be preoccupied with 表示心思|全被占住|。","诀座位被占人难坐，心里装事话难听。preoccupied with，心思|全在一件事上|。"],
+  "2021 Text 3|shatter":["音把 shatter 联想成“沙嗒”一声脆响。玻璃碎了，旧观念也能被|打破|。"],
+  "2021 Text 3|prudery":["辨prudent 是做事谨慎，prudery 是连自然的笑容也嫌不端庄，显得过分|拘谨|。"],
+  "2021 Text 3|catalogue":["故展品太多找不到画，翻开一本按编号排列的小册子。那就是展品|目录|。"],
+  "2021 Text 3|portraiture":["形一张人像叫 portrait，把画人像、拍人像这门本领统称为|肖像艺术|。"],
+  "2021 Text 3|miserably":["搭fail miserably，像排练半年，上台第一句就忘词。输得很|惨|。"],
+  "2021 Text 3|painted":["形paint 是颜料。摄影棚里山水全用颜料画在布上，所以是|彩绘的|布景。"],
+  "2021 Text 3|backdrops ← backdrop":["形back 在背后，drop 垂下来。演员背后垂下来的一大片布就是|背景幕布|。"],
+  "2021 Text 3|notoriously":["辨famous 可以是好名声。notoriously unreliable 指不靠谱已经|出了名|，常带贬义。"],
+  "2021 Text 3|daguerreotype":["形把开头 Daguerre 记作人名“达盖尔”，给他手里放块银板。名字连到|银版照相法|。"],
+  "2021 Text 3|shifted ← shift":["故拍照时摄影师让你往左挪半步。shift 既能|移动|位置，也能转变重心。"],
+  "2021 Text 3|adjusted ← adjust":["搭镜头模糊就转一点对焦环。adjust the focus，|调节|焦距。"],
+  "2021 Text 3|limbs ← limb":["诀上边两臂下边腿，四个 limb 排成队。看见 limbs 想起|四肢|。"],
+  "2021 Text 3|grin":["辨smile 可以抿着嘴。grin 像拍集体照喊“茄子”，咧开嘴|露齿笑|。"],
+  "2021 Text 3|duties ← duty":["搭相机负责记录，摄影师负责构图。各自 duties 就是分到的|任务|。"],
+  "2021 Text 3|blank":["形blank 是白纸。把白纸放到脸上，什么表情都没有，blank stare 是|茫然的|目光。"],
+  "2021 Text 3|Brownie":["音听见“布朗尼”先看上下文。旁边有镜头和胶卷，拿在手里的是|便携相机|。"],
+  "2021 Text 3|instantaneous":["形instant 一瞬间。快门一按，影像立刻出现，instantaneous 强调|瞬间完成|。"],
+  "2021 Text 3|spontaneous":["辨instantaneous 看快不快，spontaneous 看有没有人安排。全场自己鼓起掌，是|自发的|。"],
+  "2021 Text 3|hesitated ← hesitate":["故要不要发消息？按下发送前，手指在屏幕上方停了三秒。那就是|犹豫|。"],
+  "2021 Text 3|dignity":["搭台下有人笑，他仍整理好衣领，从容讲完。with dignity，保持|尊严|和庄重。"],
+  "2021 Text 3|lips ← lip":["形lipstick 是口红。把 stick 这根小棒拿开，剩下涂口红的|嘴唇|。"],
+  "2021 Text 3|conceal":["形联想把秘密装进信封，再 seal 封住。conceal a secret，把秘密|藏起来|。"],
+  "2021 Text 3|alluding ← allude":["搭他只说“当年那件事”，没点出名字。allude to 就是拐个弯|暗指|。"],
+  "2021 Text 3|tramps ← tramp":["故旧鞋踏过一城又一城，背包就是他的全部家当。旧故事里 a tramp 指|流浪汉|。"],
+  "2021 Text 3|performers ← performer":["形perform 在舞台上演，-er 聚光灯打到人身上。灯下的人是|表演者|。"],
+  "2021 Text 3|bred ← breed":["搭进门先敲门，离开说谢谢。well-bred 形容这个人很|有教养|。"],
+  "2021 Text 3|damning":["搭影评只写一句“散场前观众全走了”。a damning review 是|严厉批评|作品的评论。"],
+  "2021 Text 3|silly":["故手里拿着手机，开着手电找手机。一拍脑袋，How silly！真|傻|！"],
+  "2021 Text 3|inherent":["形把 inherent 里的 here 圈起来。这个特点从一开始就在这里，是它|固有的|。"],
+  "2021 Text 3|distrust":["形trust 相信，dis- 拿走信任。他说是晴天，你还要去窗边看看，这就是|不信任|。"],
+  "2021 Text 3|misguided":["形guide 带路，mis- 带错路。出发点虽好，方向却|被误导|了。"],
+  "2021 Text 3|thought-provoking":["形thought 是思考，provoking 是激起。书合上了，脑子还在转，真是|发人深省|。"],
+  "2021 Text 3|stern":["故大家正笑，老师板着脸往门口一站，教室瞬间安静。a stern look 是|严厉的|目光。"],
+  "2021 Text 4|incentive":["故自习室门口写着“背完二十个词，奖励一杯奶茶”。那杯奶茶是|激励|你继续的动力。"],
+  "2021 Text 4|affiliated":["搭校名和医院名用一条线连起来。a hospital affiliated with a university 就是大学的|附属|医院。"],
+  "2021 Text 4|innovation":["诀旧路走不通，换法才有功。从老办法里跳出来，innovation 是|创新|。"],
+  "2021 Text 4|lifeblood":["形life 生命，blood 血液。血一停人就撑不住，比喻企业离不开的|命脉|。"],
+  "2021 Text 4|broadband":["形broad 宽，band 带。把家里的网络想成一条加宽的传送带，正是|宽带|。"],
+  "2021 Text 4|prolonged ← prolong":["形看见 long 就拉长时间轴。prolong the meeting，会议被|延长|了。"],
+  "2021 Text 4|penned ← pen":["辨pen 放在桌上是笔，放在人名和文章之间是动作。She penned a letter，她|写了|一封信。"],
+  "2021 Text 4|rejected ← reject":["故稿件刚递进门，就被盖上红章退了回来。reject an application，|驳回|申请。"],
+  "2021 Text 4|conglomerate":["故酒店、报社、玩具厂，门口都挂同一个总公司的招牌。跨行业聚成一家|企业集团|。"],
+  "2021 Text 4|investigations ← investigation":["形investigate 是查明。走访、取证、核实，一整套过程叫|调查|。"],
+  "2021 Text 4|unanimously":["故全班举手，连最后一排也没有落下。提案 passed unanimously，大家|一致|同意。"],
+  "2021 Text 4|upheld ← uphold":["形up 向上，hold 托住。用手托住原判不让它倒，uphold a ruling 就是|维持|裁决。"],
+  "2021 Text 4|deregulating ← deregulate":["形regulate 管起来，de- 松一扣。以前层层审批，现在只要登记，就是|放松管制|。"],
+  "2021 Text 4|concurring ← concur":["搭甲说“结论如此”，乙说 I concur。两人理由可以不同，结论却|一致|。"],
+  "2021 Text 4|unhinged from ← unhinge":["形hinge 是门铰链。拆掉铰链，门离开门框。unhinged from reality 就是|脱离|现实。"],
+  "2021 Text 4|realities ← reality":["形real 是真的。计划写要十台机器，仓库只有两台，这两台就是得面对的|现实|。"],
+  "2021 Text 4|intervene":["辨intervention 是干预这件事，intervene 是走进两人中间|介入|的动作。"],
+  "2021 Text 4|trapping ← trap":["故一脚踏进 trap 陷阱，进退不得。动词 trap 就是把人|困住|。"],
+  "2021 Text 4|anachronism":["故古装剧里，皇帝突然掏出手机扫码。物件跑错年代，就是|时代错置|。"],
+  "2021 Text 4|abdication":["辨国王放下王冠是退位，负责人放下担子就是 abdication of responsibility，|放弃|职责。"],
+  "2021 Text 4|intensify":["搭两家店对门开业，折扣从九折打到五折。competition intensifies，竞争|加剧|。"],
+  "2021 Text 4|rivals ← rival":["故领奖台最高处只留一个位置。和你争这个位置、又逼你每天进步的人，就是你的|竞争对手|。"],
+  "2021 Text 4|trivialities ← triviality":["形trivial 微不足道。大事还没定，大家却吵起文件用几号字，那些就是|琐事|。"],
+  "2021 Text 4|rulings ← ruling":["搭法院作出 ruling，上级可以 uphold 维持，也能 overrule 推翻。中间被处理的是|判决|。"],
+  "2021 Text 4|supervision":["形super 在上，vision 看。想象老师从楼上看着大家实习，就是在|监督|。"],
+  "2021 Text 4|diversify":["形diverse 是多样的。只卖面包的店又加咖啡和沙拉，产品就|多样化|了。"],
+  "2022 Text 1|durable":["故三届学生毕业，同一只书包还在上学。durable 夸它|耐用|。"],
+  "2022 Text 1|additives ← additive":["形add 是加进去。配料表里为调色、调味额外加进去的东西叫|添加剂|。"],
+  "2022 Text 1|radios ← radio":["故爷爷转动旋钮，沙沙声里冒出一段评书。那台老机器是|收音机|。"],
+  "2022 Text 1|sculptures ← sculpture":["形sculpt 是雕刻。去掉一块块多余的石头，最后留下的作品就是|雕塑|。"],
+  "2022 Text 1|celluloid":["音celluloid 对上中文音译“赛璐珞”。想象一卷老胶片，把名字和|早期塑料|连起来。"],
+  "2022 Text 1|ingredients ← ingredient":["搭面粉、鸡蛋、牛奶在碗边排队。ingredients 是做蛋糕用的各种|原料|。"],
+  "2022 Text 1|chemist":["辨chemistry 研究化学，chemist 在实验室是|化学家|，在英国药房也可指药剂师。"],
+  "2022 Text 1|pumpkins ← pumpkin":["故pump 像打气筒，给小瓜打气，鼓成圆滚滚的大|南瓜|。"],
+  "2022 Text 1|inherently":["搭不用别人往里加，生来就有。inherently fragile 表示材料|本身就|易碎。"],
+  "2022 Text 1|crumbling ← crumble":["形crumb 是碎屑。一捏饼干，整块变碎屑，crumble 就是|碎裂|。"],
+  "2022 Text 1|chemicals ← chemical":["搭实验台上的瓶瓶罐罐标着 chemicals。把化学式换成实物，里面是|化学物质|。"],
+  "2022 Text 1|albeit":["形把 albeit 按 al、be、it 三段看。读到这里拐个弯，a good plan, albeit costly，好计划，|尽管|很贵。","诀albeit 像个小弯道，前夸便宜后说糙。albeit rough，|虽然|粗糙。"],
+  "2022 Text 1|deteriorate":["故老照片昨天发黄，今天又出现裂纹。状况一天不如一天，正在|恶化|。"],
+  "2022 Text 1|disintegrate":["形integrate 合成整体，dis- 让胶水失效。整件散成一块块，就|瓦解|了。"],
+  "2022 Text 1|restoration":["形把褪色的画一点点还原。restore 是动手做，restoration 是整项|修复|工作。"],
+  "2022 Text 1|decay":["故一只苹果忘在抽屉里，先软后黑，慢慢|腐烂|。牙齿也有 tooth decay。"],
+  "2022 Text 2|Generation Z":["诀字母排队 X、Y、Z，世代也按字母记。Generation Z 就叫|Z 世代|。"],
+  "2022 Text 2|millennials ← millennial":["形millennium 是千年。把跨入新千年的钟声配给 millennials，记住|千禧一代|。"],
+  "2022 Text 2|decent":["辨decent 少一个 s，是体面。descent 多个 s，像踩滑梯往下滑。a decent job 是份|像样的|工作。"],
+  "2022 Text 2|mobility":["形mobile 会移动。给社会阶梯装部电梯，上下能否移动，说的是社会|流动性|。"],
+  "2022 Text 2|seeking ← seek":["搭seek 加名词是寻找，seek to 加动作是|试图|做。seek to improve，想办法改进。"],
+  "2022 Text 2|predecessors ← predecessor":["形pre- 在前。你刚坐上工位，抽屉里还有上一位的名片。那人就是|前任|。"],
+  "2022 Text 2|mindset":["形mind 脑子，set 设置。同一件难题，有人看成挑战，有人看成麻烦，心里的|思维模式|不同。"],
+  "2022 Text 2|hiring ← hire":["音hire 和 higher 同音。开出更高的 higher 工资，想|聘用|一位好工程师。","诀hire 招来人，fire 送走人。首字母一换，|雇用|变解雇。"],
+  "2022 Text 2|committed":["搭commit to 是承诺去做，be committed to 更强调答应后一直|全心投入|。"],
+  "2022 Text 2|scrapping ← scrap":["辨scrap 是废料。把一整套旧规定扔进废纸篓，作动词就是|废除|。"],
+  "2022 Text 2|postgraduates ← postgraduate":["形post- 在后，graduate 毕业。本科毕业后继续读，成为|研究生|。"],
+  "2022 Text 2|sense":["搭公式量纲对上了，结果也符合常识。Now it makes sense，现在|说得通|了。"],
+  "2022 Text 2|estimated ← estimate":["辨没拿尺子先目测一米，这叫 estimate。拿尺子量才是 measure。前者是|估算|。"],
+  "2022 Text 2|diversity":["形同班同学来自不同城市，有人学机械，有人学语言。差异拼在一起就是|多样性|。"],
+  "2022 Text 2|trajectory":["故把毕业、入职、转岗、升职画成四个点，再用线连起来。那条线就是职业|轨迹|。"],
+  "2022 Text 2|tense":["辨一紧张就把 went 说成 go。人 tense 是紧张，动词的 tense 是|时态|。"],
+  "2022 Text 2|reassess":["形assess 评估，re- 再来。出现新数据，原来的方案要|重新评估|。"],
+  "2022 Text 2|postpone":["辨postpone 把日历上的圈往后挪，cancel 把圈擦掉。前者只是|推迟|。","故把周一的便利贴撕下贴到周五。postpone 是把原定的事往后|推迟|。"],
+  "2022 Text 2|qualified":["形qualification 是资格。证书、经验都达标，招聘表上就能盖|合格|章。"],
+  "2022 Text 3|accompanying":["搭说明书跟着机器一起到。accompanying documents 就是一起送来的|随附|文件。"],
+  "2022 Text 3|poll":["音poll 和 pole 同音。想象街边电线杆 pole 下有人拦住你做民意|调查|。"],
+  "2022 Text 3|reworked ← rework":["形work 作品，re- 拿回来再做。把小说改成戏剧，要重新|改编|。"],
+  "2022 Text 3|reimagined ← reimagine":["形imagine 想象，re- 再想一次。故事换到未来城市，旧作品就被|重新诠释|。"],
+  "2022 Text 3|prompt":["故老师问“如果齿轮没有齿呢”，全班冒出十种方案。好问题能|激发|思考。"],
+  "2022 Text 3|deliberately":["辨水杯自己倒了叫 accidentally。先看准位置再把它推倒，就是|有意地|。"],
+  "2022 Text 3|vice versa":["诀我教你，你教我。两边交换还成立，vice versa，|反过来也一样|。"],
+  "2022 Text 3|immersed ← immerse":["形想象整个人沉进水里。把水换成小说，连下课铃都听不见，就是|沉浸|其中。"],
+  "2022 Text 3|critique":["辨只说“不好”太短。指出哪里好、哪里弱、为什么，才像一篇|评析|。"],
+  "2022 Text 3|academic":["形academy 是学院，academic 把学院气质带到文章里。academic paper 即|学术|论文。"],
+  "2022 Text 3|facilitating ← facilitate":["故给两个课题组开一扇相通的门，交流方便，合作就多了。facilitate cooperation 是|促进|合作。"],
+  "2022 Text 3|innovations ← innovation":["辨invent 做出新东西，innovations 也包括把旧办法改好。看到复数，想一项项|新发明|。"],
+  "2022 Text 3|underestimated ← underestimate":["形under 压低，estimate 估计。明明要十天，排期只给三天，|低估|了工作量。"],
+  "2022 Text 3|interdisciplinary":["形inter- 在不同学科之间搭桥。让机械和艺术共上一门课，叫|跨学科的|课程。"],
+  "2022 Text 4|firing ← fire":["音fire 联想“发呀”。人事发来的却是离职通知。get fired 就是被|解雇|。"],
+  "2022 Text 4|unjustified":["形justified 有正当理由，un- 把理由抽走。unjustified dismissal 是|无正当理由的|解雇。"],
+  "2022 Text 4|premise":["故推理像搭积木。最底下一块写着“假定这个条件成立”，它就是|前提|。"],
+  "2022 Text 4|contract":["搭双方在同一张纸上签字。sign a contract，签下的就是|合同|。"],
+  "2022 Text 4|contractual":["形contract 合同加 -ual。contractual obligations 是白纸黑字写进|合同的|义务。"],
+  "2022 Text 4|countless":["形count 数数，-less 像把计数器数爆。满天星星多得|数不清|。"],
+  "2022 Text 4|attest":["搭attest to 像证人举起手说“我亲眼看到了”，给这件事作|证明|。"],
+  "2022 Text 4|constraining ← constrain":["故给滑块装上导轨，只许左右动。constrain 像导轨一样|限制|运动范围。"],
+  "2022 Text 4|mediocrity":["故评语只有四个字“勉强过关”。没有亮点，年年如此，就是|平庸|。"],
+  "2022 Text 4|paradoxically":["辨paradoxically 提醒你准备听个反常结果。|矛盾的是|，越催他反倒越慢。"],
+  "2022 Text 4|placing ← place":["搭place 原是放。把项目“放到”危险边缘，place it at risk 就是|使它处于|风险中。"],
+  "2022 Text 4|underperforming":["形under 在基准线下面。绩效图连续三月没达线，说的是员工|表现不佳|。"],
+  "2022 Text 4|singled out ← single out":["形single 单独一个，out 从队伍里出来。从一排名字里圈出一个，叫|单独挑出|。"],
+  "2022 Text 4|costlier ← costly":["辨costly 本来代价就高，costlier 又高一级。一次返工比提前检查|更费钱|。"],
+  "2022 Text 4|hiring ← hire":["诀hire 请进来，fire 请出去。招聘启事 Now hiring，正在|招人|。"],
+  "2022 Text 4|staff":["辨staff 像一张全家福，指|全体员工|。单独点一个人用 a staff member。"],
+  "2022 Text 4|arrangement":["搭arrange 把事情安排妥当。双方谈妥工时和工资，就有了用工|约定|。"],
+  "2022 Text 4|excessive":["形excess 是多出来的量。盐多到菜没法吃，excessive 说的是|过量的|。"],
+  "2022 Text 4|stringent":["形盯住 stringent 开头的 string。把绳子绷得紧紧的，规章也卡得很|严格|。"],
+  "2022 Text 4|adversely":["搭adversely affect 像给 affect 前面画个负号，表示产生|不利|影响。"],
+  "2022 Text 4|prosperity":["形prosper 兴旺。街上店铺家家开门，客流不断，整座城一片|繁荣|。"],
+  "2022 Text 4|paradox":["故“为了省时间，花一天研究怎么省五分钟。”听起来前后冲突，就是一种|矛盾现象|。"],
+  "2022 Text 4|contract out of":["形contract 写进协议，out of 留在外面。白纸黑字约好|不参加|某项安排。"],
+  "2023 Text 1|sympathises ← sympathise":["搭sympathise with 也能接观点。点头说“我理解你的想法，也|支持|这个提议”。"],
+  "2023 Text 1|proposed ← propose":["故会议桌上空空的，你先放上一个方案让大家讨论。propose 是|提议|。"],
+  "2023 Text 1|pupils ← pupil":["辨pupil 也有瞳孔的意思。老师一回头，看见教室里几十双眼睛、几十名|学生|。"],
+  "2023 Text 1|panic":["音联想“怕你克扣时间”。监考老师突然收卷，全班顿时|慌了|。"],
+  "2023 Text 1|remember where your bread is buttered":["故每天早餐，谁给你的面包抹黄油？记住这双手，就记住了自己|靠谁吃饭|。","诀面包谁给抹黄油，心里要有一本账。记住这句老话，就是知道|利益所在|。"],
+  "2023 Text 1|disproportionate":["形proportion 是比例。十个人分蛋糕，一人拿九成。disproportionate 表示分得|不成比例|。"],
+  "2023 Text 1|sold ← sell":["诀sell 正卖，sold 已卖，sold out 一件都不在。三个形式都绕着|出售|转。"],
+  "2023 Text 1|benchmark":["形想象在工作台 bench 上刻一道 mark。每件零件都对着它量，这道线就是|基准|。"],
+  "2023 Text 1|decentralises ← decentralise":["形centralise 往中心收，de- 让方向反过来。总部把决定权|下放|到分部。"],
+  "2023 Text 1|boards ← board":["音board 和 bored 同音。一群人围着长桌开会，开得人人喊无聊。board 指|董事会|。"],
+  "2023 Text 1|materials ← material":["搭砖头是盖楼的材料，教材是上课的材料。teaching materials 就是教学|资料|。"],
+  "2023 Text 1|perspective":["故画同一只茶杯，俯视是圆，侧看像长方形。换个位置就换了|视角|。"],
+  "2023 Text 1|sponsored ← sponsor":["搭横幅下方写着 sponsored by，后面跟为活动出钱的单位，意思是由它|赞助|。"],
+  "2023 Text 1|insufficient":["形sufficient 是够，in- 是不。证据拼图缺了一块，证据还|不充分|。"],
+  "2023 Text 1|revision":["形revise 修改，revision 是改出的那一版。封面从第一版换到第二版，中间经过|修订|。"],
+  "2023 Text 1|implied ← imply":["搭老师只说“这段我会再看一遍”。没直说要考，却|暗示|了它很重要。"],
+  "2023 Text 1|swayed ← sway":["故风把树枝吹得东倒西歪。一条消息也能 sway opinions，|左右|人们的看法。"],
+  "2023 Text 2|rentals ← rental":["形rent 是租。地图上每个写着 short-term rental 的小房子，都是一套|短租房|。"],
+  "2023 Text 2|inventory":["辨今天卖掉几套看销量，今天还剩几套看 inventory。房源的|存量|就像货架上的库存。"],
+  "2023 Text 2|swaths ← swath":["故割草机走过，身后留下一长条空地。swaths of land 像这样连成|一大片|。"],
+  "2023 Text 2|crux":["形看 crux 末尾的 x。把难题最关键的地方打个叉，那里就是|症结|。","诀乱麻一大堆，线头最关键。the crux of the matter，事情的|症结|。"],
+  "2023 Text 2|disguising ← disguise":["搭disguise A as B，给 A 戴上 B 的面具。把广告|伪装|成新闻。"],
+  "2023 Text 2|struggling":["故人在逆流里不停划水，勉强留在原地。struggling families 指|艰难度日的|家庭。"],
+  "2023 Text 2|vacancy":["形vacant 空着，酒店亮起 Vacancy 灯，今晚还有|空房|。"],
+  "2023 Text 2|real estate":["故地图上圈一块地，地上再画一栋楼。地加房，real estate 就是|房地产|。"],
+  "2023 Text 2|proper":["辨proper procedure 像按规定顺序办事。步骤合规，程序就|正当|。"],
+  "2023 Text 2|irrational":["形rational 讲道理，ir- 把逻辑关掉。为了省一元多花十元，太|不理性|。"],
+  "2023 Text 2|inadequate":["搭一小杯水救不了一大片旱田。inadequate supply 说明供给|不够|。"],
+  "2023 Text 3|a bit":["辨a bit 只添一点盐，quite a bit 却倒了不少。没有 quite 时只记|一点点|。"],
+  "2023 Text 3|stand-off":["形两边都 stand 住，谁也不往前迈一步。谈判陷入|僵局|。"],
+  "2023 Text 3|declined ← decline":["搭记者递来话筒，他微笑摆手。decline to comment 就是|婉拒|发表评论。"],
+  "2023 Text 3|comment":["搭给书里一句话画圈，在旁边写看法。comment on，针对圈出的内容|发表评论|。"],
+  "2023 Text 3|stock":["诀in stock 货架满，out of stock 空空看。查 stock 就是查|库存|。"],
+  "2023 Text 3|concentration":["故灯光聚在一个点，权力聚在一个人手里。concentration of power 指权力|集中|。"],
+  "2023 Text 3|diversity":["搭一家书店让各地作者都上架。diversity of voices 强调声音的|多样性|。"],
+  "2023 Text 3|plurality":["形plural 是复数。一个声音变成许多个声音，a plurality of views 表达观点|多元|。"],
+  "2023 Text 3|delivering ← deliver":["搭快递员把包裹送到门口，主持人把信息送到耳边。deliver a message，|传递|消息。"],
+  "2023 Text 3|sentiment":["故同一条新闻下面，有人欢呼，有人叹气。读者把自己的|情绪|写进了评论。"],
+  "2023 Text 3|retire":["故让一本书“退休”，把它从橱窗挪回角落。retire 在这里是把东西|撤回|去。"],
+  "2023 Text 3|consequence":["形想起 sequence，一件事接一件事。第一块骨牌倒下，后面跟来的是|后果|。"],
+  "2023 Text 3|hesitate":["搭有人说 Don't hesitate to ask，就是让你张口问，别|犹豫|。"],
+  "2023 Text 3|merger":["形merge 是汇合。两块公司招牌换成一块，这次企业|合并|叫 a merger。"],
+  "2023 Text 4|quality":["辨quality 问好不好，quantity 问有多少。论文篇数再多，也要看|质量|。"],
+  "2023 Text 4|perceived ← perceive":["搭戴不同颜色的眼镜看同一朵花。be perceived as 强调别人怎样|看待|它。"],
+  "2023 Text 4|insidious":["故桌腿每天被蛀掉一点，表面看着完好，某天突然折了。这种危害|隐蔽而渐进|。"],
+  "2023 Text 4|counts ← count":["搭一篇论文每被引用一次，计数器就加一。citation counts 即|被引次数|。"],
+  "2023 Text 4|instruct":["形包装里的 instructions 告诉你怎么做。instruct 作动词就是|指导|或下达指示。"],
+  "2023 Text 4|citation":["音cite 和 site 同音。在网站 site 上找到资料，写论文 cite 它，文末就多了一条|引用|。"],
+  "2024 Text 1|gravel":["形把 travel 开头的 t 换成 g，得到 gravel。旅行走上小路，脚下咯吱响的是|碎石|。"],
+  "2024 Text 1|millennia ← millennium":["诀十年 decade，百年 century，十个百年才到 millennium，一个|千年|。"],
+  "2024 Text 1|delightful":["形delight 是喜悦，-ful 像把杯子装满。a delightful afternoon 是|令人愉快的|午后。"],
+  "2024 Text 1|absurd":["故有人为了省电，特地开一盏灯去照“请关灯”的牌子。这样的做法很|荒谬|。"],
+  "2024 Text 1|thriftiness ← thrift":["故妈妈把旧衬衫改成布袋，纽扣装瓶留着用。thriftiness 是这种|节俭|习惯。"],
+  "2024 Text 2|slings ← sling":["形把 sling 里的长长的 l 想成一条带子，绕过肩膀兜住宝宝，就是婴儿|背带|。"],
+  "2024 Text 2|alloparenting":["形parenting 是养育。这里带娃的还有外婆和邻居，父母以外的人参与叫|异亲抚育|。"],
+  "2024 Text 2|incorporate":["搭incorporate A into B，像给面团揉进葡萄干，把 A |纳入| B 这个整体。"],
+  "2024 Text 2|maternal":["辨maternal 想妈妈，paternal 想爸爸。maternal care 是|母亲的|照料。"],
+  "2024 Text 2|nursery":["形nurse 照看宝宝，nursery 是一排小床摆在一起、有人照看的|托儿所|。"],
+  "2024 Text 2|assigning ← assign":["搭班长拿着名单，指一个名字发一项任务。assign tasks，就是|分配|任务。"],
+  "2024 Text 2|conventional":["形大家都按 convention 惯例做，年年如此，就成了|常规的|办法。"],
+  "2024 Text 3|Gathering ← gathering":["形gather 是聚拢。四散的老同学又坐到一桌，这一场叫|聚会|。"],
+  "2024 Text 3|hit":["辨新歌一出就“击中”听众的心。a hit with students 指在学生中很|受欢迎的人或物|。"],
+  "2024 Text 3|distinctive":["故隔着三条街也能认出他的笑声。这种一听就能认出的笑声很|独特|。"],
+  "2024 Text 3|tricky":["形trick 是小把戏。题目里藏着三个小圈套，当然很|棘手|。"],
+  "2024 Text 3|flooded ← flood":["搭flood 是洪水。be flooded with emails，邮件像洪水一样|大量涌入|。"],
+  "2024 Text 4|storing ← store":["辨store 作名词是商店。把货放进后仓留着用，作动词是|储存|。"],
+  "2024 Text 4|ruling":["搭法院发一纸决定，issue a ruling。issue 负责发，ruling 是那份|裁定|。"],
+  "2024 Text 4|wetlands ← wetland":["形wet 湿，land 地。把一片芦苇画在浅水里，拼起来就是|湿地|。"],
+  "2024 Text 4|repercussions ← repercussion":["形联想 percussion 打击乐。鼓停了，回声还在，像一件事带来的|后续影响|。"],
+  "2024 Text 4|denied ← deny":["辨deny doing 否认做过，deny someone access 却是把人挡在门外，|拒绝给予|进入的机会。"],
+  "2024 Text 4|deep-pocketed":["形deep 深，pocket 口袋。掏完一叠钱还有一叠，形容人|财力雄厚|。"],
+  "2024 Text 4|runoff":["形雨水沿坡面 run，流离地块 off。从地表流走的那部分水就是|径流|。"],
+  "2024 Text 4|creeks ← creek":["音creek 和 creak 同音。小木桥吱呀 creak 一声，桥下流过一条|小溪|。"],
+  "2024 Text 4|downstream":["形stream 河流，down 顺着往下。把小纸船放到水里，它会漂向|下游|。"],
+  "2024 Text 4|relieved":["故等了半夜，终于收到“平安到家”。肩膀一松，feel relieved 是感到|宽慰|。"],
+  "2025 Text 1|literacy":["辨能读懂文字是读写能力，能读懂情绪就是 emotional literacy，情绪|素养|。"],
+  "2025 Text 1|rehearsal":["故正式演出前，演员穿着便装把整场戏先走一遍。这场没有观众的演出叫|排练|。"],
+  "2025 Text 1|broadened ← broaden":["形broad 宽，-en 让它变宽。把视野当镜头，broaden your horizons，|拓宽|眼界。"],
+  "2025 Text 1|as well as":["搭A as well as B，像在 A 的购物清单上再勾上 B。买书|以及|文具。"],
+  "2025 Text 1|accompany":["诀陪人走是陪同，陪歌走是|伴奏|，陪着事情一起到就是伴随。"],
+  "2025 Text 1|embedding ← embed":["形看 embed 末尾的 bed。给芯片在板上做张小床，让它稳稳|嵌入|。"],
+  "2025 Text 1|replicated ← replicate":["搭另一组人按相同步骤做实验，也得到了相同结果。replicate the findings 就是|复现|研究结果。"],
+  "2025 Text 1|dramatist":["形drama 戏剧加 -ist 指人。坐在台下把对白写出来的人就是|剧作家|。"],
+  "2025 Text 1|bodies ← body":["辨body of a report 指报告主体，funding bodies 里一群人共同出钱，指资助|机构|。"],
+  "2025 Text 1|omission":["故节目单上少印了主演的名字。对着名单一个个查，找到这处|遗漏|。"],
+  "2025 Text 1|preference":["形prefer 更喜欢，-ence 变成名词。每次都从两杯里挑茶，这就是你的|偏好|。"],
+  "2025 Text 1|inspiration":["故一道题卡了三天，洗澡时突然想到画条辅助线。这个“有了！”就是|灵感|。"],
+  "2025 Text 2|scale back":["形scale 是规模，back 往回收。预算从十万改成六万，scale back 就是|缩减|。"],
+  "2025 Text 2|unarguable":["形argue 争论，-able 可以，un- 否定。证据摆满一桌，结论|无可争辩|。"],
+  "2025 Text 2|laboratories ← laboratory":["形门牌上常把 laboratory 缩成 lab。门里摆满试管和仪器，正是|实验室|。"],
+  "2025 Text 2|spent ← spend":["诀spend 花时间，也花钱。学了本领有回报，well spent 就是|花得值|。"],
+  "2025 Text 2|astonishingly":["形astonish 让人吃惊。把惊叹号放在数字前，astonishingly high 高得|惊人|。"],
+  "2025 Text 2|heat":["音heat 和 eat 押韵。先 heat 加热，再 eat 开吃。食物吸收的是|热量|。"],
+  "2025 Text 2|deliver":["辨deliver a parcel 递包裹，deliver results 把承诺的结果交出来，也就是|实现|预期效果。"],
+  "2025 Text 2|suspicions ← suspicion":["故饼干罐空了，猫嘴边还挂着碎屑。你还没看见经过，心里先有了|怀疑|。"],
+  "2025 Text 2|grave":["辨grave 作名词是坟墓。换到 grave mistake 里，想想那份沉重感，就是|严重的|错误。"],
+  "2025 Text 2|justifiable":["形justify 说明理由，-able 表示能。能拿出正当理由，这笔开销就是|合理的|。"],
+  "2025 Text 2|fostering ← foster":["故像养小苗一样，每天给学生一点提问的空间。foster curiosity，慢慢|培养|好奇心。"],
+  "2025 Text 3|streaming":["搭把歌曲想成一条不断流来的小溪。music streaming 边传边听，叫|流媒体播放|。"],
+  "2025 Text 3|unintended":["形intend 是打算，un- 把打算划掉。原想省事却增加成本，这是|意料之外的|结果。"],
+  "2025 Text 3|rake in":["形rake 是耙子。把地上的树叶换成钱，一耙一大堆，rake in 就是|大把赚钱|。"],
+  "2025 Text 3|estimates ← estimate":["辨预算表上写“约两万”，这个数是 an estimate，一项|估算|。动词也能用同一拼法。"],
+  "2025 Text 3|consensus":["搭十种方案争到最后，大家在同一张纸上签字。reach a consensus，达成|共识|。"],
+  "2025 Text 3|association":["形人和人联合成协会，事和事连起来叫|关联|。两种 association 都抓住“连”。"],
+  "2025 Text 3|material":["辨木匠拿木头做桌，作家拿见闻写书。木头是材料，见闻是创作|素材|。"],
+  "2025 Text 3|countermeasures ← countermeasure":["诀人家出招我接招，counter 加在措施前。想好一招来应对，就是|对策|。"],
+  "2025 Text 3|confronted ← confront":["形front 在正前方。困难堵在面前绕不过去，be confronted with 就是|面临|。"],
+  "2025 Text 3|urged ← urge":["搭闹钟每五分钟催一次。urge someone to do，比普通建议多了一份|敦促|。"],
+  "2025 Text 3|enforcement":["辨法条写出来是立法，enforcement 则是让规定落地，把它|执行|下去。"],
+  "2025 Text 3|overwhelm":["故十封邮件能处理，一万封同时涌来，收件箱都撑不住。人也会被工作量|压垮|。"],
+  "2025 Text 3|underestimated ← underestimate":["诀估得太高 over，估得太低 under。把难题看得太轻，就是|低估|。"],
+  "2025 Text 3|prospect":["搭站在现在向前望。the prospect of success 说的是成功的|可能性|。"],
+  "2025 Text 3|eliminating ← eliminate":["辨reduce 把噪音调小，eliminate 让噪音完全消失。区别在于是否|彻底消除|。"],
+  "2025 Text 4|ephemeral":["故早晨拍下露珠，刚想换个角度，太阳就把它晒没了。ephemeral 形容这种|转瞬即逝|的美。","诀露珠一闪，泡泡一破。ephemeral 才露面，就已|转瞬即逝|。"],
+  "2025 Text 4|tangible":["诀手能摸，眼能瞧，tangible 是|有形的|。添上 in-，摸不着。"],
+  "2025 Text 4|preserved ← preserve":["故把旧信放进档案袋，再给照片做备份。preserve memories，为将来|保存|记忆。"],
+  "2025 Text 4|migration":["搭候鸟搬家叫迁徙，文件从旧电脑搬到新电脑叫数据|迁移|。两种搬家都用 migration。"],
+  "2025 Text 4|analog":["辨同一块表，指针连续扫过表盘叫 analog，屏幕跳出数字叫 digital。前者是|模拟式的|。"],
+  "2025 Text 4|comment":["搭看到文章想说两句。comment on 后接你想|评论|的对象，on 像把意见贴上去。"],
+  "2025 Text 4|are less subject to ← be subject to":["搭航班时间 subject to change，随时可能变。less subject to weather 就是较少|受天气影响|。"],
+  "2025 Text 4|oversupply":["形supply 是供应，over 越过需求线。只卖十个却做了一百个，|供应过剩|。"],
+  "2025 Text 4|undervaluation":["形value 价值，valuation 估价。under 让价签掉到真实价值下方，|估价过低|。"],
+  "2025 Text 4|underperformance":["形performance 是表现。横线画着目标，成绩在下面，underperformance 就是|表现不佳|。"],
+  "2025 Text 4|overreliance":["形reliance 是依赖，over 提醒过头。导航一关连家都找不到，是|过度依赖|。"],
+  "2025 Text 4|hazard":["搭走廊地砖翘起一角，还没有人摔倒，却已经是 a safety hazard，一处安全|隐患|。"],
+  "2025 Text 4|inconvenience":["形convenience 便利，in- 反过来。电梯停运只好爬楼，给大家带来|不便|。"],
+  "2025 Text 4|databases ← database":["形data 数据，base 基地。让成千上万条记录住进同一座能查找的仓库，就是|数据库|。"],
+  "2026 Text 1|intertwined with ← intertwine with":["形twine 像细绳，两股线绕成一条辫子。be intertwined with，彼此|交织|在一起。"],
+  "2026 Text 1|domestication":["形domestic 让人想到家养的动物。野生动物逐代变成家养动物的过程叫|驯化|。"],
+  "2026 Text 1|genomes ← genome":["形gene 是基因。想象把整套遗传信息装订成一本书，书名 genome，|基因组|。"],
+  "2026 Text 1|pinpoint":["形pin 针，point 点。在地图上把针尖按在一点，表示|准确定位|。"],
+  "2026 Text 1|herders ← herder":["形herd 是一群牲畜。群后多一个 -er，画面里多了一个赶羊的|牧民|。"],
+  "2026 Text 1|coincided with ← coincide with":["搭两个圆点正好叠在时间线上。A coincides with B，两件事|同时发生|。"],
+  "2026 Text 1|prehistoric":["形pre- 在前，historic 与历史有关。翻到文字记录以前，就是|史前的|时期。"],
+  "2026 Text 1|underwent ← undergo":["诀undergo、underwent、undergone。跟着 go 变，一路走来都在|经历|。"],
+  "2026 Text 1|traits ← trait":["搭同一窝小狗，有的胆大，有的怕生。behavioral traits 说的是各自的行为|特征|。"],
+  "2026 Text 1|conventional":["辨大家一直用的叫 conventional method，新想出的叫 novel method。前者是|传统方法|。"],
+  "2026 Text 1|awareness":["形aware 察觉到，-ness 变名词。raise awareness of 让更多人注意到问题，提高|认识|。"],
+  "2026 Text 2|profession":["辨填表时姓名栏写你是谁，profession 栏写你做哪一行，也就是|职业|。"],
+  "2026 Text 2|transferable":["形transfer 转移，-able 能。把一张券从我的名下转给你，它是|可转让的|。"],
+  "2026 Text 2|talent":["辨talent 可以是才华，也可以指有才华的人。on-screen talent 是在镜头前演出的|演员|。"],
+  "2026 Text 2|bodies ← body":["搭一个人有一个身体，一个政府有多个部门。government bodies 指政府|机构|。"],
+  "2026 Text 2|dramatically":["形drama 戏剧。图表突然来个戏剧性转折，销量直冲上去，就是|大幅度地|增长。"],
+  "2026 Text 2|incentives ← incentive":["搭给税单做减法，吸引企业来投资。tax incentives 是用来鼓励行动的税收|优惠措施|。"],
+  "2026 Text 2|nostalgia":["故多年后走回旧校门，闻到早餐摊的香味，忽然想起早读。nostalgia for the past 是|怀念往昔|。"],
+  "2026 Text 2|lure":["音把 lure 的尾音联想到“饵”。橱窗里限时半价的牌子像诱饵，在|吸引|你进店。"],
+  "2026 Text 2|brain drain":["形brain 代指人才，drain 是排水口。想象聪明脑袋像水一样流向别处，便是|人才外流|。"],
+  "2026 Text 3|wireless":["形wire 电线，-less 没有。祖辈围坐收听的 the wireless，就是老式|无线电收音机|。"],
+  "2026 Text 3|curated ← curate":["故展厅只能放十幅画，得从百幅中挑选、排序、布展。curate 是有意图地|策划|内容。"],
+  "2026 Text 3|brush":["搭想象孩子握着刷柄假装打电话。brush handle 是|刷子|的柄，handle 才是手握的部分。"],
+  "2026 Text 3|serendipity":["故本想躲雨，钻进一家旧书店，竟找到绝版多年的书。无心寻找却遇到好东西，就是|意外之喜|。","诀寻伞遇好书，找路逢花海。没打算找却碰上宝，serendipity 是|意外的好运|。"],
+  "2026 Text 3|niche":["形想象书架上一个小凹格，刚好放下你收藏的老车票。niche interests 指这种|小众|兴趣。"],
+  "2026 Text 3|fret":["形看 fret 后半截，联想反复按刷新键。成绩没出就不停刷新，越刷越|焦虑|。"],
+  "2026 Text 3|inadequate":["搭只给一句“再努力点”，却没说错在哪。inadequate feedback，反馈|不够充分|。"],
+  "2026 Text 3|humming ← hum":["音闭上嘴试试“嗯——”。没唱歌词，只在鼻腔里带着调子响，就是|哼歌|。"],
+  "2026 Text 3|sensible":["诀sensible 有 sense，做事|明智|。sensitive 易有感受，心思敏感。"],
+  "2026 Text 4|blazes ← blaze":["故远远就见夜空被火光映红。新闻里写 a blaze，眼前是一场|大火|。"],
+  "2026 Text 4|bore ← bear":["搭老树现在 bears scars，过去 bore scars。树没有背东西，树皮上|留有|伤痕。"],
+  "2026 Text 4|severe":["搭severe damage 像把损坏程度调到深红一档，表示损害|严重|。"],
+  "2026 Text 4|rid":["诀rid 房间 of 灰尘，get rid of 灰尘。两种说法都要把灰尘|清除|。"],
+  "2026 Text 4|flammable":["辨看见 flame 想火焰。flammable 和 inflammable 在这里同义，都表示|易燃的|。"],
+  "2026 Text 4|peter out":["故课间铃响，走廊里的说话声由响到轻，只剩最后一声。peter out 指|逐渐消失|。"],
+  "2026 Text 4|cadence":["故先拍两下手，停一拍，再拍两下。cadence 听得见抑扬，也数得出|节奏|。"],
+  "2026 Text 4|striking":["形strike 像敲一下。两张地图差异大到一下撞进眼里，a striking contrast，对比很|鲜明|。"],
+  "2026 Text 4|suppression":["形记住 press 往下压。suppression 是压制，用在 fire 后面就是|扑灭|火情。"],
+  "2026 Text 4|ignite":["搭一条新闻让全班突然讨论起来。ignite a debate 像给话题|点火|，让讨论开始。"],
+  "2026 Text 4|oversaw ← oversee":["形over 在上，see 看。站在楼上把全场看清，oversee 就是|监督|。过去式跟 see 变成 saw。"],
+  "2026 Text 4|prescribed ← prescribe":["辨医生 prescribe 开处方，规则 prescribe 定要求。prescribed 在文中指事先|规定好的|。"],
+  "2026 Text 4|scarcity":["形scarce 是稀少的。票只剩两张，门外排了长队，这种|短缺|就是 scarcity。"],
+  "2026 Text 4|firefighting":["形fire 是火，fighting 是对抗。把对手换成火，整词就指|消防灭火|。"],
+  "2026 Text 4|wildfires ← wildfire":["形wild 在野外，fire 是火。合在一起是蔓延在林野中的|野火|。"],
+  "2026 Text 4|markedly":["形mark 是记号。图上两次测量的标记隔得老远，结果 markedly different，差别|很明显|。"],
+  "2026 Text 4|urgent":["辨urge 是催促，urgent 是事情等不得。邮件被反复催办，说明很|紧迫|。"],
+  "2026 Text 4|rewarding":["形reward 是回报。合上词表，却能读懂以前卡住的长句，这一刻就知道努力很|值得|。","故画到半夜的装配图终于对上了每一个孔。看着图笑出来，你就懂了 rewarding，辛苦却|有回报|。"]
+};
+// BEGIN LOCAL STORAGE
+let S={};
+try{const known=JSON.parse(localStorage.getItem('kyv'));if(known&&typeof known==='object'&&!Array.isArray(known))S=known}catch{}
+const readerPrefix='kyv-reader-v2-';
+function changeKnown(c){
+ S[key(c)]=!S[key(c)];
+ try{localStorage.setItem('kyv',JSON.stringify(S))}catch{warnStorage()}
+}
+function scheduleSpot(){}
+function flushSpots(){}
+// END LOCAL STORAGE
+function list(){
+ const q=$('q').value.trim().toLowerCase(),g=$('g').value;
+ return D.filter(c=>(!g||c.g===g)&&(!q||(c.w+c.z+c.e).toLowerCase().includes(q))&&(!st.unk||!S[key(c)])&&(!st.mul||c.m))
+}
+const main=$('main'), header=document.querySelector('header');
+const byKey=new Map(D.map(c=>[key(c),c]));
+const root=c=>c.w.split(' ← ').at(-1);
+const head=c=>c.w.split(' ← ')[0];
+const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const cueTypes={故:'小故事',诀:'顺口溜',形:'联想记忆',音:'谐音联想',辨:'辨析',搭:'搭配'};
+const canSpeak='speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+const tips=c=>cues[key(c)]||[];
+let L=[],rows=[],activeRow=null,pinRow=null,toastTimer,firstOpen=true,changedHere=false;
+let expectedScroll=0,scrollTimer=0,tracking=false,lookup=null;
+const current=()=>L[st.i];
+const isCard=()=>st.mode==='card';
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function notice(msg){
+ clearTimeout(toastTimer);
+ $('toast').textContent=msg;$('toast').hidden=false;
+ toastTimer=setTimeout(()=>$('toast').hidden=true,2300)
+}
+function warnStorage(){$('storageWarning').hidden=false}
+function readSlot(name){
+ try{return JSON.parse(localStorage.getItem(readerPrefix+name)||'null')}catch{return null}
+}
+function writeSlot(name,v){
+ try{if(v)localStorage.setItem(readerPrefix+name,JSON.stringify(v));else localStorage.removeItem(readerPrefix+name)}
+ catch{warnStorage()}
+}
+function validSpot(p){
+ return p&&byKey.has(p.key)&&typeof p.at==='number'&&Number.isFinite(p.at)?p:null
+}
+let position=validSpot(readSlot('position')),bookmark=validSpot(readSlot('bookmark')),entry=position;
+lookup=validSpot(readSlot('lookup'));
+function snapshot(c){
+ return {key:key(c),mode:st.mode,g:$('g').value,q:$('q').value.trim(),hide:st.hide,unk:st.unk,mul:st.mul,at:Date.now()}
+}
+function persist(name,p){
+ if(name==='position')position=p;else bookmark=p;
+ writeSlot(name,p);scheduleSpot(name,p)
+}
+function record(){
+ if(!current())return;
+ firstOpen=false;changedHere=true;
+ const p=snapshot(current());
+ if(!position||Object.keys(p).some(k=>k!=='at'&&p[k]!==position[k]))persist('position',p);
+ showPosition()
+}
+function remember(i){
+ if(!L[i])return;
+ clearTimeout(scrollTimer);tracking=false;st.i=i;record()
+}
+function setPin(c){
+ const removing=bookmark?.key===key(c);
+ const p=removing?{key:null,at:Date.now()}:snapshot(c);
+ persist('bookmark',p);bookmark=validSpot(p);showPin();
+ notice(removing?'已移除书签':'书签已记到 '+head(c)+' · '+c.g)
+}
+function showPin(){
+ const saved=bookmark&&byKey.get(bookmark.key);
+ const b=$('jumpPin');b.classList.toggle('marked',!!saved);
+ b.querySelector('span').textContent=saved?'回书签':'设书签';
+ b.title=saved?'回到 '+saved.g+' · '+head(saved):'给当前单词加书签';
+ b.setAttribute('aria-label',b.title);
+ const pin=rows[isCard()?0:bookmark?L.indexOf(saved):-1]?.querySelector('.bookmark');
+ for(const el of new Set([pinRow,pin])){
+  if(!el)continue;
+  const on=el===pin&&!!saved&&(!isCard()||current()===saved);
+  el.setAttribute('aria-pressed',String(on));
+  el.title=on?'移除书签':'把书签放在这个词';el.setAttribute('aria-label',el.title)
+ }
+ pinRow=pin
+}
+function showPosition(){
+ const c=current(),row=rows[isCard()?0:st.i];
+ if(activeRow!==row){activeRow?.classList.remove('here');activeRow=row;row?.classList.add('here')}
+ $('positionLabel').textContent=c?(firstOpen&&entry?.key===key(c)?'上次读到':'正在读'):'没有匹配项';
+ $('positionWord').textContent=c?head(c):'';
+ $('positionGroup').textContent=c?c.g:'';
+ $('positionCount').textContent=c?`${st.i+1} / ${L.length}`:'';
+ $('fill').style.width=(c?(st.i+1)/L.length*100:0)+'%';
+ $('where').title=c?`定位到 ${c.g} · ${head(c)}`:'';
+ $('jumpPin').disabled=!c&&!bookmark
+}
+function stats(){
+ const kn=D.filter(c=>S[key(c)]).length;
+ $('stat').textContent=`已掌握 ${kn}/${D.length}`;
+ $('stats').textContent=`共 ${D.length} 词 · 已掌握 ${kn} · 当前显示 ${L.length}`;
+ for(const [id,on] of Object.entries({tList:!isCard(),tCard:isCard(),fHide:st.hide,fUnk:st.unk,fMul:st.mul})){
+  $(id).classList.toggle('on',on);$(id).setAttribute('aria-pressed',String(on))
+ }
+}
+function stickyHeight(){return getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().height:0}
+function moveTo(y){
+ clearTimeout(scrollTimer);tracking=false;
+ window.scrollTo(0,Math.max(0,y));expectedScroll=scrollY
+}
+function locate(){
+ if(isCard()||!current()||!st.i){moveTo(0);return}
+ const row=rows[st.i],chapter=row.previousElementSibling;
+ const target=chapter?.matches('.gh')?chapter:row;
+ moveTo(scrollY+target.getBoundingClientRect().top-stickyHeight()-10)
+}
+// Only track user scrolling. A programmatic jump must not replace the target at the end of the list.
+function track(){
+ if(!tracking||isCard()||!rows.length)return;
+ tracking=false;
+ const top=stickyHeight(),last=rows.length-1;
+ let lo=0,hi=last;
+ if(Math.ceil(scrollY+innerHeight)>=document.documentElement.scrollHeight-2&&scrollY>8){lo=last}
+ else while(lo<hi){
+  const mid=(lo+hi)>>1,rect=rows[mid].getBoundingClientRect();
+  if(rect.bottom<=top+Math.min(rect.height*.45,78))lo=mid+1;else hi=mid
+ }
+ if(lo!==st.i||!position)remember(lo)
+}
+addEventListener('scroll',()=>{
+ if(isCard()||!rows.length||$('progress').open||Math.abs(scrollY-expectedScroll)<1)return;
+ expectedScroll=scrollY;tracking=true;clearTimeout(scrollTimer);scrollTimer=setTimeout(track,160)
+},{passive:true});
+function flush(){track();flushSpots()}
+addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+new ResizeObserver(()=>document.documentElement.style.setProperty('--head',(stickyHeight()+10)+'px')).observe(header);
+function sound(c){
+ if(!canSpeak){notice('当前设备没有可用的朗读功能');return}
+ const voice=new SpeechSynthesisUtterance(root(c));
+ voice.lang='en-GB';voice.rate=.86;
+ voice.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))notice('暂时无法朗读，请检查设备的英语语音')};
+ speechSynthesis.cancel();speechSynthesis.speak(voice)
+}
+function speaker(){return canSpeak?`<button class="icon speak" aria-label="朗读原形" title="朗读原形">${icon('volume')}</button>`:''}
+function toolsFor(c,n,card=false){
+ return `<div class="tools">${tips(c).length?`<button class="aid" aria-expanded="false" aria-controls="cue${n}">${icon('bulb')}助记</button>`:''}
+ <button class="icon bookmark" aria-label="把书签放在这个词" title="把书签放在这个词" aria-pressed="false">${icon('pin')}</button>
+ ${card?'':`<button class="icon chk" data-n="${n}" aria-pressed="${!!S[key(c)]}" aria-label="${S[key(c)]?'取消掌握':'标记掌握'}" title="${S[key(c)]?'取消掌握':'标记掌握'}">${S[key(c)]?'✓':'○'}</button>`}</div>`
+}
+function meaning(c){return `<div class="z">${esc(c.z)}</div><div class="e">${esc(c.e)}</div>`}
+function meta(c){return `<div class="meta"><span class="ip">${esc(c.p)}</span><span class="ps">${esc(c.t)}</span></div>`}
+function repeats(c){return c.m?`<div class="m">多次出现 · ${esc(c.m)}</div>`:''}
+function tipBox(n){return `<div class="tipbox" id="cue${n}" hidden></div>`}
+function renderList(){
+ let h='',last='';
+ const groups=new Map();
+ for(const c of L)groups.set(c.g,(groups.get(c.g)||0)+1);
+ L.forEach((c,n)=>{
+  if(c.g!==last){h+=`<div class="gh">${esc(c.g)}<span>${groups.get(c.g)} 词</span></div>`;last=c.g}
+  const mask=st.hide?'meaning-toggle hide':'';
+  h+=`<article class="it ${S[key(c)]?'k':''}${c.w.length>12?' long':c.w.length>9?' medium':''}" data-i="${n}">
+   <div class="entry-line"><div class="front"><div class="title-word"><span class="w">${esc(c.w)}</span>${speaker()}</div>${meta(c)}</div>${toolsFor(c,n)}</div>
+   <div class="meaning ${mask}"${st.hide?' tabindex="0" role="button" aria-label="显示或遮住释义" aria-expanded="false"':''}>${meaning(c)}</div>
+   ${repeats(c)}${tipBox(n)}</article>`;
+ });
+ main.innerHTML=h;rows=Array.from(main.querySelectorAll('.it'))
+}
+function cardFace(){
+ const c=current();
+ $('card').innerHTML=`<div class="w">${esc(c.w)}</div>${meta(c)}
+ ${st.flip?`<div class="answer">${meaning(c)}${repeats(c)}</div>`:'<div class="hint">轻点卡片查看释义</div>'}`;
+ $('card').setAttribute('aria-expanded',String(st.flip))
+}
+function renderCard(){
+ const c=current();
+ main.innerHTML=`<article class="study" data-i="${st.i}">
+ <div class="hint">${esc(c.g)} · ${st.i+1} / ${L.length}</div>
+ <div id="card" tabindex="0" role="button" aria-label="翻面"></div>
+ <div class="extras">${speaker()}${toolsFor(c,st.i,true)}</div>${tipBox(st.i)}</article>
+ <div class="nav"><button id="pv">上一个</button><button id="kn">已掌握</button><button id="nx">${st.i===L.length-1?'再来一轮':'下一个'}</button></div>`;
+ rows=[main.querySelector('.study')];cardFace();updateMark(c,rows[0])
+}
+function render(target,align=true){
+ L=list();st.i=Math.max(0,Math.min(L.length-1,st.i));
+ if(target&&L.includes(target))st.i=L.indexOf(target);
+ rows=[];activeRow=null;pinRow=null;
+ stats();
+ if(!L.length)main.innerHTML='<div class="empty"><p>当前条件下没有单词</p><button id="clearAll">查看全部单词</button></div>';
+ else if(isCard())renderCard();else renderList();
+ showPin();showPosition();
+ if(align)locate()
+}
+
+function updateMark(c,row){
+ const isKnown=!!S[key(c)],label=isKnown?'取消掌握':'标记掌握';
+ if(isCard()){
+  $('kn').classList.toggle('known',isKnown);$('kn').textContent=isKnown?'取消掌握':'已掌握';
+  $('kn').setAttribute('aria-pressed',String(isKnown))
+ }else{
+  const b=row.querySelector('.chk');
+  b.setAttribute('aria-pressed',String(isKnown));b.title=label;b.setAttribute('aria-label',label);
+  b.textContent=isKnown?'✓':'○';row.classList.toggle('k',isKnown)
+ }
+}
+function refreshMarks(changed){
+ if(!st.unk){
+  if(isCard()){if(current())updateMark(current(),rows[0])}
+  else if(changed)updateMark(changed,rows[st.i]);
+  else rows.forEach((r,i)=>updateMark(L[i],r));
+  stats();return
+ }
+ const before=current(),next=list();
+ if(next.length===L.length&&next.every((c,i)=>c===L[i]))return;
+ const target=next.includes(before)?before:next[Math.min(st.i,next.length-1)];
+ if(target!==before)st.flip=false;
+ render(target)
+}
+function toggleMark(c){
+ changeKnown(c);refreshMarks(c);record();
+ if(!L.length)notice('这组词已全部掌握')
+}
+function showTip(row,c,index,test=false){
+ const box=row.querySelector('.tipbox'),all=tips(c);
+ const [type,...rest]=all[index];
+ const [a,answer,b]=rest.join('').split('|');
+ row.classList.toggle('testing',test);
+ box.hidden=false;box.dataset.index=index;
+ row.querySelector('.aid').setAttribute('aria-expanded','true');
+ box.innerHTML=`<div class="cueTop"><span>${icon('bulb')}${cueTypes[type]}</span><div class="cueButtons">
+ ${all.length>1&&!test?'<button class="nextTip">换一种</button>':''}
+ <button class="recall">${test?'揭晓答案':'遮住自测'}</button></div></div>
+ <p>${esc(a)}${test?'<button class="gap" aria-label="揭晓关键词">想一想</button>':`<mark>${esc(answer)}</mark>`}${esc(b)}</p>
+ ${type==='音'?'<small>谐音只供联想，发音请参考音标和英语朗读。</small>':''}`;
+ if(test&&isCard())$('card').setAttribute('aria-disabled','true');
+ else if(isCard())$('card').removeAttribute('aria-disabled');
+ if(!test){
+  const rect=box.getBoundingClientRect();
+  if(rect.bottom>innerHeight-12){
+   const delta=Math.min(rect.bottom-innerHeight+16,row.getBoundingClientRect().top-stickyHeight()-8);
+   if(delta>0)moveTo(scrollY+delta)
+  }
+ }
+}
+function closeTip(row){
+ row.classList.remove('testing');row.querySelector('.tipbox').hidden=true;
+ row.querySelector('.aid')?.setAttribute('aria-expanded','false');
+ if(isCard())$('card').removeAttribute('aria-disabled')
+}
+function changeView(target){
+ st.flip=false;render(target);record()
+}
+function restore(p,auto=false){
+ if(!validSpot(p))return;
+ const c=byKey.get(p.key);
+ $('q').value=typeof p.q==='string'?p.q.slice(0,100):'';
+ if(!p.q&&lookup){lookup=null;writeSlot('lookup',null)}
+ $('g').value=gs.includes(p.g)?p.g:'';
+ Object.assign(st,{mode:p.mode==='card'?'card':'list',hide:p.hide===true,unk:p.unk===true,mul:p.mul===true,i:0,flip:false});
+ // A saved word may have been marked known in another view. Always bring the requested word back.
+ if(st.unk&&S[p.key])st.unk=false;
+ if(!list().includes(c)){$('g').value='';$('q').value='';st.mul=false}
+ render(c);
+ if(!auto)record()
+}
+function showAll(){
+ Object.assign(st,{i:0,mul:false,unk:false,flip:false});$('q').value='';$('g').value='';
+ lookup=null;writeSlot('lookup',null);changeView()
+}
+function advance(dir){
+ st.i=(st.i+dir+L.length)%L.length;changeView()
+}
+main.addEventListener('click',e=>{
+ const el=e.target,button=el.closest('button');
+ if(button?.id==='clearAll')return showAll();
+ if(button?.id==='pv'||button?.id==='nx')return advance(button.id==='pv'?-1:1);
+ if(button?.id==='kn')return toggleMark(current());
+ const row=el.closest('[data-i]');if(!row)return;
+ const i=Number(row.dataset.i),c=L[i];
+ remember(i);
+ if(button?.matches('.chk'))return toggleMark(c);
+ if(button?.matches('.bookmark'))return setPin(c);
+ if(button?.matches('.speak'))return sound(c);
+ const box=row.querySelector('.tipbox');
+ if(button?.matches('.aid')){
+  if(box.hidden)showTip(row,c,0);else closeTip(row);
+  return
+ }
+ if(button?.matches('.nextTip'))return showTip(row,c,(Number(box.dataset.index)+1)%tips(c).length);
+ if(button?.matches('.recall,.gap')){
+  showTip(row,c,Number(box.dataset.index),!row.classList.contains('testing'));return
+ }
+ if(el.closest('#card')){
+  if(row.classList.contains('testing'))return;
+  st.flip=!st.flip;cardFace();
+  if(!st.flip)closeTip(row);
+  return
+ }
+ const m=el.closest('.meaning-toggle');
+ if(m){
+  const hidden=m.classList.toggle('hide');m.setAttribute('aria-expanded',String(!hidden));
+  if(hidden)closeTip(row)
+ }
+});
+main.addEventListener('keydown',e=>{
+ if(e.target.matches('.meaning-toggle,#card')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.click()}
+});
+$('q').oninput=()=>{
+ if($('q').value.trim()){
+  if(!lookup&&current()){lookup=position&&!position.q?position:{...snapshot(current()),q:''};writeSlot('lookup',lookup)}
+ }else if(lookup){
+  const back=lookup;lookup=null;writeSlot('lookup',null);
+  if($('g').value===back.g)return restore({...back,q:'',mode:st.mode,hide:st.hide,unk:st.unk,mul:st.mul})
+ }
+ st.i=0;changeView()
+};
+$('g').onchange=()=>{lookup=null;writeSlot('lookup',null);st.i=0;changeView()};
+$('tList').onclick=()=>{if(isCard()){st.mode='list';changeView(current())}};
+$('tCard').onclick=()=>{if(!isCard()){st.mode='card';changeView(current())}};
+$('fHide').onclick=()=>{
+ st.hide=!st.hide;
+ if(isCard()){st.flip=false;if(current()){cardFace();closeTip(rows[0])}}
+ else for(const row of rows){
+  const m=row.querySelector('.meaning');
+  m.classList.toggle('meaning-toggle',st.hide);m.classList.toggle('hide',st.hide);
+  for(const [k,v] of Object.entries({tabindex:'0',role:'button','aria-label':'显示或遮住释义','aria-expanded':'false'})){
+   if(st.hide)m.setAttribute(k,v);else m.removeAttribute(k)
+  }
+  closeTip(row)
+ }
+ stats();record()
+};
+for(const [id,k] of [['fUnk','unk'],['fMul','mul']]){
+ $(id).onclick=()=>{const c=current();st[k]=!st[k];st.i=0;changeView(c)}
+}
+$('where').onclick=locate;
+$('jumpPin').onclick=()=>{if(bookmark){restore(bookmark);notice('已回到书签 · '+head(current()))}else if(current()){record();setPin(current())}};
+function openProgress(){
+ const spots=$('spots');spots.replaceChildren();
+ for(const [name,p] of [['上次读到',entry],['当前进度',position],['我的书签',bookmark]]){
+  if(!p||(name==='上次读到'&&position?.at===p.at))continue;
+  const button=document.createElement('button'),word=byKey.get(p.key);
+  button.className='spot';
+  const date=new Date(p.at).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  button.innerHTML=`${name}<b>${esc(head(word))}</b><small>${esc(word.g)} · ${p.mode==='card'?'卡片':'列表'} · ${esc(date)}</small>`;
+  button.onclick=()=>{$('progress').close();restore(p)};
+  spots.appendChild(button)
+ }
+ $('progress').showModal()
+}
+$('settings').onclick=openProgress;
+$('closeProgress').onclick=()=>$('progress').close();
+$('start').onclick=()=>{$('progress').close();showAll()};
+$('progress').addEventListener('click',e=>{
+ if(e.target!==$('progress'))return;
+ const r=e.target.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('progress').close()
+});
+function startReader(){
+ if(position)restore(position,true);else render();
+ if(entry)notice('已回到 '+byKey.get(entry.key).g+' · '+head(byKey.get(entry.key)))
+}
+
+// BEGIN LOCAL INIT
 $('exportProgress').onclick=()=>{
  const known=[...new Set(D.map(key).filter(k=>S[k]===true))];
  const data=new Blob([JSON.stringify({format:'ky-vocab-progress-1',known})],{type:'application/json'});
  const url=URL.createObjectURL(data),a=document.createElement('a');
  a.href=url;a.download='词汇进度-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(url),30000);
- $('exportStatus').textContent='已导出 '+known.length+' 条。';
+ $('exportStatus').textContent='已导出 '+known.length+' 条已掌握记录。';
 };
-render();
+startReader();
+// END LOCAL INIT
 </script></body></html>
